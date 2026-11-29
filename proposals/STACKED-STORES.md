@@ -183,6 +183,26 @@ with its layer and drives the transaction over what its layer holds.
 6. **Between transactions**: L's follow gives C each transaction L commits, a one-transaction journal, which C applies
    to what it holds ([CAP-315: every read within a transaction or through a follow](../docs/capabilities/CAP-315.md)).
 
+**A transaction as a transducer**, as the user decided (2026-11-29), the interpreter working on a streaming basis:
+"I envisioned the interpreter working on a streaming basis", with nothing held and nothing raised ("why do we need to
+raise at all?"; "why we are holding on to '_given' instead of streaming each frame out as it is generated"). "I want
+store.transaction to return a callable that can be invoked on a frame stream", named for what it is: "Probably best to
+call it `store.transduce()`". So:
+
+- `store.transduce(spec)` takes the callback that builds a transaction's expression and gives a callable; nothing is
+  executed until it is called. Called on a stream of `References.OfFrame` values (none: one empty frame), it gives a
+  stream (a Python iterator, a TypeScript observable) of `References.OfItem` values: each frame as it is made, its
+  errors annotated on it, each input frame's end marker, and last, an end marker for the whole stream that carries the
+  transaction's outcome, committed or refused, and why. End markers in the input pass through.
+- Each call is one transaction: it opens as its stream starts, commits as it is exhausted, and is dropped where the
+  stream is abandoned. Nothing is raised to say that it was refused, and no frame is held to be given back at the end.
+- Transducers cascade by composition, `second(first(inputs))`, two transactions, each with its outcome, stream functions
+  between them as a caller likes; one transaction of two composed is left until a case needs it ("yes that's it").
+- It subsumes the frame transducer, the mutation kind of its own that the transaction-object proposal deferred: "If we
+  do this I think it subsumes transducer as a mutation term kind".
+- `store.transaction` is deprecated now and removed later, as the store's imperative API is.
+- `txn.exec` stays what a layer's interpreter uses within a transaction open, and what stacking composes.
+
 **The interpreter-store interface**, as the user suggested it (2026-11-18), then placed on the transaction ("Actually
 `exec` probably belongs on `Transaction` not `Store`"): within one transaction a caller holds open, each call to its
 `exec` streams frames, a halted frame is resumed in the same transaction, and a cache layer's transaction forwards to

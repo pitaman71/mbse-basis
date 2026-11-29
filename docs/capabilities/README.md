@@ -822,7 +822,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [CAP-131: frames witness values and entries](CAP-131.md), whose witnessed values and entries name every object by
   its object reference, not by symbol. Coupled code, a mutation kind of its own
   ([the transaction-object proposal](https://github.com/pitaman71/mbse-schemas/blob/main/docs/proposals/transaction-object/README.md#decided),
-  Decided), is not part of it. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
+  Decided), is not part of it; `store.transduce` subsumes that kind, as the user decided
+  ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)). *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
   [CAP-138: mutation expressions over frame streams](CAP-138.md),
   [CAP-315: every read within a transaction or through a follow](CAP-315.md).
   - **Current**: not met.
@@ -891,7 +892,9 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     mbse-dynamodb as layers are stage 3.
 - <a id="CAP-309"></a>**[CAP-309: errors annotated on frames](CAP-309.md)** · adopted · An error that occurs while a mutation
   transaction is processed is annotated on the frames it concerns; an unresolvable error partway through interpreting
-  the expression gives a partially bound frame, preferred to none; in mbse-schemas, in Python and TypeScript.
+  the expression gives a partially bound frame, preferred to none; in mbse-schemas, in Python and TypeScript. A
+  transaction a frame's error refuses is refused as its stream's outcome, the last item `store.transduce` gives, not
+  raised ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)).
   *Implements* [FEA-027: mutations as queries](../features/FEA-027.md).
   - **Current**: met in mbse-schemas 0.26.26 (checked in its main at 40c408c: TXN-18 to TXN-20 and REF-10 pass in both
     languages, at 100% coverage); a layer of a stack streaming the annotated frames is CAP-308's.
