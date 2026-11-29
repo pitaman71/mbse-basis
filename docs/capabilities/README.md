@@ -893,8 +893,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-309"></a>**[CAP-309: errors annotated on frames](CAP-309.md)** · adopted · An error that occurs while a mutation
   transaction is processed is annotated on the frames it concerns; an unresolvable error partway through interpreting
   the expression gives a partially bound frame, preferred to none; in mbse-schemas, in Python and TypeScript. A
-  transaction a frame's error refuses is refused as its stream's outcome, the last item `store.transduce` gives, not
-  raised ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)).
+  transaction a frame's error refuses, or an error found in checking its expression before any frame is made, is
+  refused as its stream's outcome, the last item `store.transduce` gives, not raised ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)).
   *Implements* [FEA-027: mutations as queries](../features/FEA-027.md).
   - **Current**: met in mbse-schemas 0.26.26 (checked in its main at 40c408c: TXN-18 to TXN-20 and REF-10 pass in both
     languages, at 100% coverage); a layer of a stack streaming the annotated frames is CAP-308's.
@@ -908,6 +908,15 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   mbse-schemas, in Python and TypeScript. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met within one process in mbse-schemas 0.32.0 (checked in its main at c6b38d1: suite BLW-01..13
     passes in both languages, at 100% coverage); across processes, stage 3.
+- <a id="CAP-322"></a>**CAP-322: transducers composed on one store** · proposed · Transducers that `store.transduce`
+  gives compose on the store that made them, `second(first(inputs))`, each its own transaction, which needs a store to
+  hold several transactions open at once (the transaction-object proposal); and, where a caller asks, two composed run
+  as one transaction, all or nothing ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)).
+  As the user decided (2026-11-29): "give transducer composition a CAP-XXX of its own for future support". In
+  mbse-schemas, in Python and TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
+  [CAP-308: stacking by mutation transactions, in one round trip](#CAP-308).
+  - **Current**: not met. mbse-schemas 0.41.0 composes transducers across two stores alone: a store refuses a second
+    transaction open ("transactions do not nest").
 - <a id="CAP-149"></a>**[CAP-149: data accessed through the store protocol](CAP-149.md)** · adopted · An object's
   property values, a value object's, and the entries linking an object are read and written through `Visitors.OfStore`,
   which a transaction's `Proposals` implements. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
