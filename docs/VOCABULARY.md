@@ -164,6 +164,11 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   mbse-expressions, an expression root and an application hold parameter assignments as they hold parameter bindings
   ([the parametrics proposal](../proposals/PARAMETRICS.md#assigned-and-bound)). A parameter reference to a parameter
   for a value resolves through a parameter assignment in its scope. *Never*: "binding a value", "a value bound".
+- <a id="VOC-041"></a>**VOC-041: access verb** · adopted · **Access verb**: what a clause does to one property or one
+  relation, in the mutation expression language, and what a journal records of it, in the journal language: a read, a
+  set, a clear, an insert or a remove ([CAP-324: read access verbs](capabilities/CAP-324.md)). As the user decided:
+  "access verb, not mutation verb or modification verb or change verb". *Never*: "mutation verb", "modification
+  verb", "change verb".
 ## Modeling constructs
 
 Links are relative to a polyrepo checkout, each repository beside mbse-basis, and read its `main` unless marked.

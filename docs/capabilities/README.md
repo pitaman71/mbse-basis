@@ -827,6 +827,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [CAP-138: mutation expressions over frame streams](CAP-138.md),
   [CAP-315: every read within a transaction or through a follow](CAP-315.md).
   - **Current**: not met.
+- <a id="CAP-324"></a>**[CAP-324: read access verbs](CAP-324.md)** · proposed · A clause reads a property or a
+  relation through a read access verb, in the mutation expression language and in the journal language alike, and a
+  frame's journal records as a read each property and relation entry that its path reads and does not change, which a
+  cache layer applies in cache-fill mode and every other application of a journal skips, in mbse-schemas, in Python and
+  TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-318: support for decoupled code](#CAP-318),
+  [CAP-321: changes gathered as schema data](CAP-321.md).
+  - **Current**: not met.
 
 ### One Store interface, lazy by default
 
