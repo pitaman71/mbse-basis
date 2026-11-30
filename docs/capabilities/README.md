@@ -1202,6 +1202,9 @@ before they moved here; each is to assess against mbse-rest, mbse-react, mbse-dy
   relocated to the client side of `mbse-diagrams` on top of the latest Store api which can be layered on top of
   mbse-rest". In mbse-diagrams, in Python and TypeScript. *Implements* [FEA-003: no-code logical views](../features/FEA-003.md).
   *Relates to* [CAP-290: a service's store stacked, with no snapshot](CAP-290.md).
+  A logical view is decoupled code ([CAP-318: support for decoupled code](#CAP-318)): it reads an object's properties
+  from the frames that a transaction gives back, and an include term fetches them into each frame
+  ([CAP-324: include and exclude terms](CAP-324.md)).
   - **Current**: not met. mbse-rest 0.6.1 serves the logical view endpoints, read through the store in memory, which
     answer nothing over a store kept in DynamoDB.
 - <a id="CAP-005"></a>**[CAP-005: label and summary view](CAP-005.md)** · adopted · Logical view as label and summary: the
