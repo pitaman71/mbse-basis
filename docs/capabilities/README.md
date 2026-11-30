@@ -1180,13 +1180,23 @@ before they moved here; each is to assess against mbse-rest, mbse-react, mbse-dy
 - <a id="CAP-003"></a>**[CAP-003: schema inspector](CAP-003.md)** · adopted · Given a schema's name,
   the UI obtains its full detail, unnamed schemas defined inline and named ones referenced. *Implements* [FEA-003: no-code logical views](../features/FEA-003.md).
   - **Current**: blocked: mbse-schemas cannot yet write one schema object as a document.
-- <a id="CAP-004"></a>**[CAP-004: logical view templates](CAP-004.md)** · adopted · An endpoint
+- <a id="CAP-004"></a>**[CAP-004: logical view templates](CAP-004.md)** · superseded by [CAP-323: logical views on the client, over the Store](#CAP-323) · An endpoint
   returns, for every logical view kind, a mutation-query template whose symbols the UI gives each a schema or a
   reference. *Implements* [FEA-003: no-code logical views](../features/FEA-003.md), [FEA-046: a React, TypeScript and CSS-in-TS UI stack](../features/FEA-046.md).
   - **Current**: to assess.
-- <a id="CAP-012"></a>**[CAP-012: logical view endpoints](CAP-012.md)** · adopted · One endpoint per
+- <a id="CAP-012"></a>**[CAP-012: logical view endpoints](CAP-012.md)** · superseded by [CAP-323: logical views on the client, over the Store](#CAP-323) · One endpoint per
   logical view kind, taking a template with its symbols given and returning a stream of frames. *Implements* [FEA-003: no-code logical views](../features/FEA-003.md), [FEA-045: a Python, FastAPI and DynamoDB service stack](../features/FEA-045.md).
   - **Current**: to assess.
+- <a id="CAP-323"></a>**CAP-323: logical views on the client, over the Store** · proposed · Logical views are read on
+  the client side, in mbse-diagrams, by the latest Store API, `store.transduce` over a store layered on mbse-rest, so
+  that a logical view reads as any client reads, over any layer below; mbse-rest serves a store and no logical view
+  endpoint. As the user decided (2026-11-29): "The fundamental issue is that `mbse-rest` has been redefined. It
+  formerly included logical view endpoints built on top of an older Store api. Logical view functionality should be
+  relocated to the client side of `mbse-diagrams` on top of the latest Store api which can be layered on top of
+  mbse-rest". In mbse-diagrams, in Python and TypeScript. *Implements* [FEA-003: no-code logical views](../features/FEA-003.md).
+  *Relates to* [CAP-290: a service's store stacked, with no snapshot](CAP-290.md).
+  - **Current**: not met. mbse-rest 0.6.1 serves the logical view endpoints, read through the store in memory, which
+    answer nothing over a store kept in DynamoDB.
 - <a id="CAP-005"></a>**[CAP-005: label and summary view](CAP-005.md)** · adopted · Logical view as label and summary: the
   minimum-sized view of an object or a relation entry. *Implements* [FEA-003: no-code logical views](../features/FEA-003.md), [FEA-046: a React, TypeScript and CSS-in-TS UI stack](../features/FEA-046.md).
   - **Current**: to assess.
