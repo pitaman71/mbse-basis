@@ -827,6 +827,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [CAP-138: mutation expressions over frame streams](CAP-138.md),
   [CAP-315: every read within a transaction or through a follow](CAP-315.md).
   - **Current**: not met.
+- <a id="CAP-324"></a>**[CAP-324: include and exclude terms](CAP-324.md)** · proposed · Two mutation term kinds,
+  `Mutations.OfInclude` and `Mutations.OfExclude`, bridge to decoupled code: an include term fetches the properties and the
+  adjacencies' entries it lists into each frame, for every object a symbol binds, without recursing into the objects
+  an entry links, and an exclude term filters them out, in mbse-schemas, in Python and TypeScript.
+  *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-318: support for decoupled code](#CAP-318),
+  [CAP-323: logical views on the client, over the Store](#CAP-323).
+  - **Current**: not met.
 
 ### One Store interface, lazy by default
 
