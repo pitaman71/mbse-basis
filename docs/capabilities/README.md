@@ -431,6 +431,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [PRI-044: schema-governed data, else private bespoke structures](../PRINCIPLES.md#PRI-044).
   - **Current**: to assess; not applied in mbse-expressions
     ([CAP-098: dialects over one framework](CAP-098.md#open-questions), Open questions).
+- <a id="CAP-327"></a>**CAP-327: mutation expressions read with no bespoke schema-aware code** · proposed · mbse-schemas'
+  interpreter reads a mutation expression, its terms, patterns and clauses, through the visitors of the `Mutations`
+  schemas, so that mutation expressions, like any model, need no bespoke schema-aware code to read, in Python and
+  TypeScript. It fixes what [CAP-282: no model needs bespoke schema-aware code to read or write](#CAP-282) asks of mbse-schemas' own interpreter. *Implements*
+  [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
+  - **Current**: not met. The interpreter takes each member apart as a mapping of one kind to one body (mbse-schemas
+    main at c835264).
 
 ### Clean modeling separation between value objects and reference objects
 
@@ -557,6 +564,10 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   data written in the forms it replaces, are regenerated. *Implements* [FEA-033: model parameters](../features/FEA-033.md). *Relates to*
   [CAP-311: references stabilized](#CAP-311), [CAP-312: a parameter reference in place of anything with a schema](#CAP-312), [the parametrics proposal](../../proposals/PARAMETRICS.md#the-wire-form).
   - **Current**: The capability is not met.
+- <a id="CAP-330"></a>**CAP-330: mbse-programs' corpora in the one written form for references** · proposed ·
+  mbse-programs' conformance corpora write each reference in the one form that
+  [CAP-316: one written form for references](CAP-316.md) gives, so that every repository's corpora read alike. *Implements* [FEA-033: model parameters](../features/FEA-033.md).
+  - **Current**: not met. Seven files of its corpora hold `$ref` (its checkout at 4e79ca0).
 - <a id="CAP-312"></a>**[CAP-312: a parameter reference in place of anything with a schema](CAP-312.md)** · adopted ·
   Wherever mbse-schemas expects something of a schema, a parameter reference may stand in its place, the expected schema
   given by the context; it is read through `Visitors.OfAny.as_parameter()`, written marked, and a parameter given the
@@ -609,6 +620,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     100% coverage).
 ### Deterministic object identity
 
+- <a id="CAP-328"></a>**CAP-328: journals built through the builders** · proposed · mbse-schemas' `Changes.gather`
+  and `Changes.state` build each `Changes.Transaction` through its builders, with no plain form written between, so
+  that a transaction's journal and a frame's journal are schema data from the start, in Python and TypeScript. It fixes
+  what [CAP-321: changes gathered as schema data](CAP-321.md) states and the code does not yet do. *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md) and
+  [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
+  - **Current**: not met. Both write a `Changes.Transaction` as plain mappings and decode it with `Plain.FromPlain`
+    (mbse-schemas main at c835264).
 - <a id="CAP-118"></a>**[CAP-118: singletons, owned and counted objects](CAP-118.md)** · adopted · A reference object
   is a singleton, owned or counted, as its schema declares, and nothing about its identity is drawn at random.
   *Implements* [FEA-026: deterministic object identity](../features/FEA-026.md).
@@ -681,6 +699,11 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     coverage): a visitor is refused after its transaction, and a frame holds references and assignments. The
     repositories that depend on it are not yet migrated: mbse-journals, mbse-rest, mbse-dynamodb, mbse-diagrams,
     mbse-expressions and mbse-demo-apps.
+- <a id="CAP-329"></a>**CAP-329: mbse-expressions reads within a transaction or through a follow** · proposed ·
+  mbse-expressions reads a store's data only within a transaction or through a follow, as
+  [CAP-315: every read within a transaction or through a follow](CAP-315.md) has every reader do, so that it runs on mbse-schemas' current release, in Python and TypeScript.
+  *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md).
+  - **Current**: to assess. CAP-315 lists mbse-expressions among the repositories not yet migrated.
 - <a id="CAP-125"></a>**[CAP-125: imperative transaction scope](CAP-125.md)** · adopted · Code that calls builders
   writes within a transaction's imperative scope, all or nothing, as an expression's terms do. *Implements*
   [FEA-030: clean mutation-based transactional API](../features/FEA-030.md).
