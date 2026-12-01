@@ -296,6 +296,21 @@ source of truth / system of record.
 
 **PRIORITY**: 2
 
+Makes mbse-schemas and mbse-expressions stable enough for sessions to build
+[INI-301](#ini-301--formalize-parameterize-and-visualize-hw-and-llm-architectures) to
+[INI-304](#ini-304--demo-tensor-parallelism-with-distributed-k-v-cache) in parallel. Its capabilities, in build order:
+
+- [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
+- [CAP-327: mutation expressions interpreted through their visitors](../docs/capabilities/CAP-327.md)
+- [CAP-321: changes gathered as schema data](../docs/capabilities/CAP-321.md), its journals built through the builders
+- [CAP-315: every read within a transaction or through a follow](../docs/capabilities/CAP-315.md), in mbse-expressions and the other dependents
+- [CAP-316: one written form for references](../docs/capabilities/CAP-316.md), in mbse-programs' corpora
+- [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md), with mbse-expressions' evaluation
+- [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md)
+- [CAP-174: a spec that clears then inserts holds when re-run](../docs/capabilities/CAP-174.md)
+- [CAP-256: a value object builder's schema relied on by type checkers](../docs/capabilities/CAP-256.md) and
+  [CAP-257: Python type checkers see an object's members as its schema types them](../docs/capabilities/CAP-257.md)
+
 ## INI-081 : stabilize Python codegen
 
 **PRIORITY**: 2

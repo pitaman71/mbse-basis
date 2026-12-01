@@ -556,7 +556,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   the singleton `"."`. The conformance corpora of mbse-schemas, mbse-rest, mbse-expressions and mbse-programs, the only
   data written in the forms it replaces, are regenerated. *Implements* [FEA-033: model parameters](../features/FEA-033.md). *Relates to*
   [CAP-311: references stabilized](#CAP-311), [CAP-312: a parameter reference in place of anything with a schema](#CAP-312), [the parametrics proposal](../../proposals/PARAMETRICS.md#the-wire-form).
-  - **Current**: The capability is not met.
+  - **Current**: not met. The conformance corpora of mbse-schemas, mbse-rest and mbse-expressions hold no `$ref`;
+    mbse-programs' still hold it in seven files (checked in its checkout at 4e79ca0).
 - <a id="CAP-312"></a>**[CAP-312: a parameter reference in place of anything with a schema](CAP-312.md)** · adopted ·
   Wherever mbse-schemas expects something of a schema, a parameter reference may stand in its place, the expected schema
   given by the context; it is read through `Visitors.OfAny.as_parameter()`, written marked, and a parameter given the
@@ -605,8 +606,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   an entry change is inserted or removed, and each kind of change a union of its actions. *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md) and
   [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018). *Relates to* [CAP-270: a transaction's changes observed at its commit](#CAP-270),
   [the Context + References + Changes cleanup proposal](../../proposals/CONTEXT-REFERENCES-CHANGES.md).
-  - **Current**: met in mbse-schemas 0.33.0 (checked in its main at ea28954: CHG-15, CHG-16 and BLW-14 pass in both languages, at
-    100% coverage).
+  - **Current**: not met. `Changes.gather` and `Changes.state` write a `Changes.Transaction` as its plain form, built as
+    mappings, and decode it with `Plain.FromPlain`, not through the builders (mbse-schemas main at c835264).
 ### Deterministic object identity
 
 - <a id="CAP-118"></a>**[CAP-118: singletons, owned and counted objects](CAP-118.md)** · adopted · A reference object
@@ -790,6 +791,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   running it again writes nothing. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
   [CAP-140: entries removed through a spec](CAP-140.md).
   - **Current**: not met (the store overhaul's 4j finding, open; mbse-schemas 0.26.4).
+- <a id="CAP-327"></a>**[CAP-327: mutation expressions interpreted through their visitors](CAP-327.md)** · proposed ·
+  mbse-schemas' interpreter reads a mutation expression's terms, patterns and clauses through the visitors of the
+  `Mutations` schemas, never taking them apart as their plain form, with the language, its builder syntax and its plain
+  form unchanged, in Python and TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md) and
+  [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
+  - **Current**: not met. `Transactions` takes each member apart as a mapping of one kind to one body (mbse-schemas
+    main at c835264).
 - <a id="CAP-318"></a>**CAP-318: support for decoupled code** · proposed · Code outside a store's mutation
   expressions works with the frames the store gives back, which survive their transaction, with no guarantee that
   their data is fresh. As the user decided: "Coupled code "Transducers" - occurs inside of mutation expressions and can
