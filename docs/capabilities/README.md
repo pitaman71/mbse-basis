@@ -915,6 +915,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   mbse-schemas, in Python and TypeScript. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met within one process in mbse-schemas 0.32.0 (checked in its main at c6b38d1: suite BLW-01..13
     passes in both languages, at 100% coverage); across processes, stage 3.
+- <a id="CAP-325"></a>**[CAP-325: a cache layer's knowledge of each member](CAP-325.md)** · proposed · A cache layer
+  keeps, for each property and each adjacency of each object it holds, whether it knows that member, apart from the
+  value or the entries it holds, answers a read from its cache only where the read touches members it knows, and
+  learns each member passively from the journals, the follow and the writes that pass through it, in mbse-schemas, in
+  Python and TypeScript. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md). *Relates to* [CAP-310: a cache layer's partial-aware interpretation](#CAP-310),
+  [CAP-324: include and exclude terms](#CAP-324).
+  - **Current**: not met.
 - <a id="CAP-322"></a>**CAP-322: transducers composed on one store** · proposed · Transducers that `store.transduce`
   gives compose on the store that made them, `second(first(inputs))`, each its own transaction, which needs a store to
   hold several transactions open at once (the transaction-object proposal); and, where a caller asks, two composed run
