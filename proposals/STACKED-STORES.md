@@ -284,7 +284,9 @@ merging them, these choices the documents had left open:
   halts the frame, a schema's extent and an owned object found through its owner's entries among them. It reads a
   spec only over objects it holds all of, made in it by a journal, a follow or its own write and with no entry since
   left out; an update or an upsert always halts. Every frame the caller is given comes from the layer below, so that a
-  cache layer never gives fewer frames than the layer below would.
+  cache layer never gives fewer frames than the layer below would. [CAP-325: a cache layer's knowledge of each member](../docs/capabilities/CAP-325.md) replaces its knowledge of
+  whole objects with a knowledge state for each property and each adjacency, learned from what passes through the
+  cache layer.
 - **Journals of frames that come back** are applied by the follow's path, to the objects the cache holds alone, rather
   than by `Changes.apply`, which does not confine itself to them.
 - **The completion marker carries a journal** where an input frame gives no frame: `{"end": scope, "journal": ...}`.
