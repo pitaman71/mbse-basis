@@ -429,9 +429,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   abides, as the user put it (2026-11-12). *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and
   [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018). *Relates to*
   [PRI-044: schema-governed data, else private bespoke structures](../PRINCIPLES.md#PRI-044).
-  - **Current**: to assess; not applied in mbse-expressions
-    ([CAP-098: dialects over one framework](CAP-098.md#open-questions), Open questions).
-
+  - **Current**: to assess; not applied in mbse-expressions, nor in mbse-schemas' interpreter (`Transactions`), which
+    takes a mutation expression's members apart as their plain form (mbse-schemas main at c835264).
 ### Clean modeling separation between value objects and reference objects
 
 - <a id="CAP-108"></a>**[CAP-108: relations as scalable containers](CAP-108.md)** · proposed · Values, value objects among
@@ -791,13 +790,6 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   running it again writes nothing. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
   [CAP-140: entries removed through a spec](CAP-140.md).
   - **Current**: not met (the store overhaul's 4j finding, open; mbse-schemas 0.26.4).
-- <a id="CAP-327"></a>**[CAP-327: mutation expressions interpreted through their visitors](CAP-327.md)** · proposed ·
-  mbse-schemas' interpreter reads a mutation expression's terms, patterns and clauses through the visitors of the
-  `Mutations` schemas, never taking them apart as their plain form, with the language, its builder syntax and its plain
-  form unchanged, in Python and TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md) and
-  [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
-  - **Current**: not met. `Transactions` takes each member apart as a mapping of one kind to one body (mbse-schemas
-    main at c835264).
 - <a id="CAP-318"></a>**CAP-318: support for decoupled code** · proposed · Code outside a store's mutation
   expressions works with the frames the store gives back, which survive their transaction, with no guarantee that
   their data is fresh. As the user decided: "Coupled code "Transducers" - occurs inside of mutation expressions and can

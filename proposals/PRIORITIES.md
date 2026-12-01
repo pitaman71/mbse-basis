@@ -301,7 +301,7 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 [INI-304](#ini-304--demo-tensor-parallelism-with-distributed-k-v-cache) in parallel. Its capabilities, in build order:
 
 - [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
-- [CAP-327: mutation expressions interpreted through their visitors](../docs/capabilities/CAP-327.md)
+- [CAP-282: no model needs bespoke schema-aware code to read or write](../docs/capabilities/README.md#CAP-282), in mbse-schemas' interpreter
 - [CAP-321: changes gathered as schema data](../docs/capabilities/CAP-321.md), its journals built through the builders
 - [CAP-315: every read within a transaction or through a follow](../docs/capabilities/CAP-315.md), in mbse-expressions and the other dependents
 - [CAP-316: one written form for references](../docs/capabilities/CAP-316.md), in mbse-programs' corpora
