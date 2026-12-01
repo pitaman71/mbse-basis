@@ -301,11 +301,11 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 [INI-304](#ini-304--demo-tensor-parallelism-with-distributed-k-v-cache) in parallel. Its capabilities, in build order:
 
 - [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
-- [CAP-282: no model needs bespoke schema-aware code to read or write](../docs/capabilities/README.md#CAP-282), in mbse-schemas' interpreter
-- [CAP-321: changes gathered as schema data](../docs/capabilities/CAP-321.md), its journals built through the builders
-- [CAP-315: every read within a transaction or through a follow](../docs/capabilities/CAP-315.md), in mbse-expressions and the other dependents
-- [CAP-316: one written form for references](../docs/capabilities/CAP-316.md), in mbse-programs' corpora
-- [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md), with mbse-expressions' evaluation
+- [CAP-327: mutation expressions read with no bespoke schema-aware code](../docs/capabilities/README.md#CAP-327)
+- [CAP-328: journals built through the builders](../docs/capabilities/README.md#CAP-328)
+- [CAP-329: mbse-expressions reads within a transaction or through a follow](../docs/capabilities/README.md#CAP-329)
+- [CAP-330: mbse-programs' corpora in the one written form for references](../docs/capabilities/README.md#CAP-330)
+- [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md)
 - [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md)
 - [CAP-174: a spec that clears then inserts holds when re-run](../docs/capabilities/CAP-174.md)
 - [CAP-256: a value object builder's schema relied on by type checkers](../docs/capabilities/CAP-256.md) and
