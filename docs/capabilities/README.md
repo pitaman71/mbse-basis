@@ -777,6 +777,14 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   declares symbols bound to reference objects and variables assigned values, and its spec says what must hold of a
   frame, all as schema data. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md).
   - **Current**: met in mbse-schemas 0.22.0.
+- <a id="CAP-331"></a>**CAP-331: a pattern's spec held as schema data** · proposed · A pattern's spec is a member that
+  `Schemas.OfPattern` declares, a container of the `Mutations` clauses it holds, written through the `Mutations`
+  builders and read through their visitors, each value it gives read by the schema of the property it is given to, so
+  that a pattern's spec is schema data as [CAP-137: patterns of symbols, variables and specs](CAP-137.md) states, in mbse-schemas, in Python and TypeScript.
+  *Implements* [FEA-027: mutations as queries](../features/FEA-027.md) and [PRI-003: everything is schema data](../PRINCIPLES.md#PRI-003).
+  - **Current**: not met. `Schemas.OfPattern` declares no spec; a pattern holds its spec in a field of plain mappings,
+    which its builder only writes, and decoding a spec from its plain form refuses a value given untagged
+    (mbse-schemas main at c835264).
 - <a id="CAP-138"></a>**[CAP-138: mutation expressions over frame streams](CAP-138.md)** · adopted · A transaction's
   expression is a chain of terms, map, reduce, partition, update and upsert, each consuming and producing a stream of
   frames. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md).

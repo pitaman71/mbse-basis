@@ -300,6 +300,7 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 [INI-301](#ini-301--formalize-parameterize-and-visualize-hw-and-llm-architectures) to
 [INI-304](#ini-304--demo-tensor-parallelism-with-distributed-k-v-cache) in parallel. Its capabilities, in build order:
 
+- [CAP-331: a pattern's spec held as schema data](../docs/capabilities/README.md#CAP-331)
 - [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
 - [CAP-327: mutation expressions read with no bespoke schema-aware code](../docs/capabilities/README.md#CAP-327)
 - [CAP-328: journals built through the builders](../docs/capabilities/README.md#CAP-328)
