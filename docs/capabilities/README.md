@@ -833,6 +833,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   an entry links, and an exclude term filters them out, in mbse-schemas, in Python and TypeScript.
   *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-318: support for decoupled code](#CAP-318),
   [CAP-323: logical views on the client, over the Store](#CAP-323).
+  - **Current**: met in mbse-schemas 0.42.0 (checked at 41a3346, merged into its main as c835264: INC-01 to INC-05 pass
+    in both languages, at 100% coverage).
+- <a id="CAP-326"></a>**[CAP-326: ownership checked in upsert clauses](CAP-326.md)** · proposed · Mutation expression
+  validation refuses an upsert clause in which a symbol given an owned schema comes without its owning entry, or with
+  more than one, so that every object an upsert creates is placed by its owner and its keys, written out in the clause,
+  in mbse-schemas, in Python and TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-139: upserts find before they create](CAP-139.md),
+  [CAP-141: queries start from a referenced object](CAP-141.md).
   - **Current**: not met.
 
 ### One Store interface, lazy by default
