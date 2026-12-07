@@ -303,7 +303,7 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-331: a pattern's spec held as schema data](../docs/capabilities/README.md#CAP-331)
 - [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
 - [CAP-327: mutation expressions read with no bespoke schema-aware code](../docs/capabilities/README.md#CAP-327)
-- [CAP-328: journals built through the builders](../docs/capabilities/README.md#CAP-328)
+- [CAP-328: changes recorded by the visitors as clauses write them](../docs/capabilities/README.md#CAP-328)
 - [CAP-329: mbse-expressions reads within a transaction or through a follow](../docs/capabilities/README.md#CAP-329)
 - [CAP-330: mbse-programs' corpora in the one written form for references](../docs/capabilities/README.md#CAP-330)
 - [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md)
