@@ -411,6 +411,20 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   shorthands, the visitor's mode deciding whether a write takes effect. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   *Applies* [PRI-004: one visitor protocol per kind](../PRINCIPLES.md#PRI-004).
   - **Current**: met in mbse-schemas 0.26.3.
+- <a id="CAP-332"></a>**CAP-332: a list given to a value of any schema is kept** · proposed · A value whose schema is any
+  schema, given a host list through its builder, holds that list as a container, or is refused by name, and never holds
+  nothing in its place, in mbse-schemas, in Python and TypeScript. It fixes what [CAP-107: one visitor protocol reads and writes data](CAP-107.md) and
+  [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002) ask of a builder. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
+  - **Current**: not met. `store.Changes.OfProperty.Set(lambda s: s.holder("o0").name("tags").value(["a", "b"]))`
+    holds no value: the list is stored as a scalar of an unrestricted any schema, which every reader sees as empty
+    (mbse-schemas main at 808b08e).
+- <a id="CAP-333"></a>**CAP-333: any value built-in serialization writes, it reads** · proposed · The plain form's reader
+  reads a standalone value of any schema that its writer writes, a schema with no registered name among them, so that
+  built-in serialization reads back everything it writes, in mbse-schemas, in Python and TypeScript. It fixes what
+  [CAP-107: one visitor protocol reads and writes data](CAP-107.md) asks of the plain form's reader. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
+  - **Current**: not met. `Plain.FromPlain(store).Value` refuses a value whose schema has no registered name, such as an
+    unnamed container: "a standalone value is built through the store's builder of its schema, which the store
+    registers; this one is not registered" (mbse-schemas main at 808b08e).
 - <a id="CAP-153"></a>**[CAP-153: unions and intersections of named branches and parts](CAP-153.md)** · adopted · A union holds exactly one of its named branches and an intersection every one of its named parts, written unpacked, by name, and read flat where the schema says so. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   - **Current**: met in mbse-schemas 0.26.4 (checked in the code at 0.26.4: `HasBranch`, `HasPart`, flat unions and intersections, unique names).
 - <a id="CAP-155"></a>**[CAP-155: `unique` clauses on relation schemas govern relation cardinality](CAP-155.md)** · proposed · A relation links two or more reference objects by named links, and its `unique` clauses decide whether its entries are a set or a list and what keys them from each end. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md). *Relates to* [FEA-034: analytic behavior conventions in schema](../features/FEA-034.md).
