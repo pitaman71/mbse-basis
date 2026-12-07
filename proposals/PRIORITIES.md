@@ -303,7 +303,6 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-331: a pattern's spec held as schema data](../docs/capabilities/README.md#CAP-331)
 - [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
 - [CAP-327: mutation expressions read with no bespoke schema-aware code](../docs/capabilities/README.md#CAP-327)
-- [CAP-328: changes recorded by the visitors as clauses write them](../docs/capabilities/README.md#CAP-328)
 - [CAP-329: mbse-expressions reads within a transaction or through a follow](../docs/capabilities/README.md#CAP-329)
 - [CAP-330: mbse-programs' corpora in the one written form for references](../docs/capabilities/README.md#CAP-330)
 - [CAP-332: a list given to a value of any schema is kept](../docs/capabilities/README.md#CAP-332)
@@ -313,6 +312,12 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-174: a spec that clears then inserts holds when re-run](../docs/capabilities/CAP-174.md)
 - [CAP-256: a value object builder's schema relied on by type checkers](../docs/capabilities/CAP-256.md) and
   [CAP-257: Python type checkers see an object's members as its schema types them](../docs/capabilities/CAP-257.md)
+
+The foundations are frozen until INI-301 to INI-304 are built, as the user decided: journals stay as mbse-schemas
+builds them today, so that what a journal holds, and its order, which mbse-diagrams' layout follows, do not change
+under that work. [CAP-328: changes recorded by the visitors as clauses write them](../docs/capabilities/README.md#CAP-328) is deferred until after them. Deletes stay as
+[CAP-121: owned objects deleted in cascade](../docs/capabilities/CAP-121.md) builds them, with no further work on deletes until then:
+[CAP-234: an object no entry owns deleted](../docs/capabilities/CAP-234.md) and [CAP-266: shapes deleted](../docs/capabilities/README.md#CAP-266) wait, and no mutation deletes an object directly.
 
 ## INI-081 : stabilize Python codegen
 
