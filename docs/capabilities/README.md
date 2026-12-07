@@ -832,11 +832,12 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   plans a query from its patterns' specs and constraints, rather than enumerating each cross product. *Implements*
   [FEA-027: mutations as queries](../features/FEA-027.md).
   - **Current**: not met.
-- <a id="CAP-174"></a>**[CAP-174: a spec that clears then inserts holds when re-run](CAP-174.md)** · adopted · A spec
-  that clears an adjacency and then inserts into it holds where the adjacency holds just what it inserts, so that
-  running it again writes nothing. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
-  [CAP-140: entries removed through a spec](CAP-140.md).
-  - **Current**: not met (the store overhaul's 4j finding, open; mbse-schemas 0.26.4).
+- <a id="CAP-174"></a>**[CAP-174: a spec that clears then inserts holds when re-run](CAP-174.md)** · **[NEVER]** · A clear is an
+  operation whose effect depends on what the adjacency holds when it runs, which the expression neither states nor a
+  journal records, so no rule makes a spec that clears then inserts write nothing when run again; the changes are
+  recorded in the order in which they happen, as the user marks it: "the changes record in the order they happen".
+  *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-140: entries removed through a spec](CAP-140.md).
+  - **Current**: [NEVER]. mbse-schemas records a clear and the inserts after it as the changes they make.
 - <a id="CAP-318"></a>**CAP-318: support for decoupled code** · proposed · Code outside a store's mutation
   expressions works with the frames the store gives back, which survive their transaction, with no guarantee that
   their data is fresh. As the user decided: "Coupled code "Transducers" - occurs inside of mutation expressions and can
