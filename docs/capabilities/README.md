@@ -620,13 +620,15 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     100% coverage).
 ### Deterministic object identity
 
-- <a id="CAP-328"></a>**CAP-328: journals built through the builders** · proposed · mbse-schemas' `Changes.gather`
-  and `Changes.state` build each `Changes.Transaction` through its builders, with no plain form written between, so
-  that a transaction's journal and a frame's journal are schema data from the start, in Python and TypeScript. It fixes
-  what [CAP-321: changes gathered as schema data](CAP-321.md) states and the code does not yet do. *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md) and
+- <a id="CAP-328"></a>**[CAP-328: changes recorded by the visitors as clauses write them](CAP-328.md)** · proposed · The
+  mutation expression interpreter gives each clause visitors that record what the clause writes and reads, each write
+  recorded as a change in the journal language when it is made and passed to the cache that the interpreter
+  instantiated, so that a transaction's journal, coalesced to its net effect at commit, and a frame's journal are what
+  the visitors recorded, not a comparison of state, in mbse-schemas, in Python and TypeScript. It fixes what
+  [CAP-321: changes gathered as schema data](CAP-321.md) states and the code does not yet do. *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md) and
   [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
-  - **Current**: not met. Both write a `Changes.Transaction` as plain mappings and decode it with `Plain.FromPlain`
-    (mbse-schemas main at c835264).
+  - **Current**: not met. `Changes.gather` and `Changes.state` rebuild each journal from state before and after,
+    reading values back through the interpreter's hooks (mbse-schemas main at 808b08e).
 - <a id="CAP-118"></a>**[CAP-118: singletons, owned and counted objects](CAP-118.md)** · adopted · A reference object
   is a singleton, owned or counted, as its schema declares, and nothing about its identity is drawn at random.
   *Implements* [FEA-026: deterministic object identity](../features/FEA-026.md).
