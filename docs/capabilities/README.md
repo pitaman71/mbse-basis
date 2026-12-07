@@ -436,8 +436,9 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   schemas, so that mutation expressions, like any model, need no bespoke schema-aware code to read, in Python and
   TypeScript. It fixes what [CAP-282: no model needs bespoke schema-aware code to read or write](#CAP-282) asks of mbse-schemas' own interpreter. *Implements*
   [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
-  - **Current**: not met. The interpreter takes each member apart as a mapping of one kind to one body (mbse-schemas
-    main at c835264).
+  - **Current**: met in mbse-schemas 0.45.0 (checked at 26303ee, merged into its main as 808b08e: both suites pass in
+    both languages at 100% coverage, the corpora unchanged). The interpreter still compares a spec's values with what
+    an object holds by their plain form, and `InMemory` writes a value by decoding its plain form, each privately.
 
 ### Clean modeling separation between value objects and reference objects
 
@@ -782,9 +783,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   builders and read through their visitors, each value it gives read by the schema of the property it is given to, so
   that a pattern's spec is schema data as [CAP-137: patterns of symbols, variables and specs](CAP-137.md) states, in mbse-schemas, in Python and TypeScript.
   *Implements* [FEA-027: mutations as queries](../features/FEA-027.md) and [PRI-003: everything is schema data](../PRINCIPLES.md#PRI-003).
-  - **Current**: not met. `Schemas.OfPattern` declares no spec; a pattern holds its spec in a field of plain mappings,
-    which its builder only writes, and decoding a spec from its plain form refuses a value given untagged
-    (mbse-schemas main at c835264).
+  - **Current**: met in mbse-schemas 0.43.0 (checked at dca1212, merged into its main as 6868407: both suites pass in
+    both languages at 100% coverage, the conformance corpora regenerated and byte-identical between them).
 - <a id="CAP-138"></a>**[CAP-138: mutation expressions over frame streams](CAP-138.md)** · adopted · A transaction's
   expression is a chain of terms, map, reduce, partition, update and upsert, each consuming and producing a stream of
   frames. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md).
@@ -871,7 +871,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   more than one, so that every object an upsert creates is placed by its owner and its keys, written out in the clause,
   in mbse-schemas, in Python and TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-139: upserts find before they create](CAP-139.md),
   [CAP-141: queries start from a referenced object](CAP-141.md).
-  - **Current**: not met.
+  - **Current**: met in mbse-schemas 0.44.0 (checked at d66d56c, merged into its main as 1f58b87: TXN-25 and both
+    suites pass in both languages at 100% coverage).
 
 ### One Store interface, lazy by default
 
