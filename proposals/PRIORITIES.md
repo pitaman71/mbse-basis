@@ -307,6 +307,7 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-330: mbse-programs' corpora in the one written form for references](../docs/capabilities/README.md#CAP-330)
 - [CAP-332: a list given to a value of any schema is kept](../docs/capabilities/README.md#CAP-332)
 - [CAP-333: any value built-in serialization writes, it reads](../docs/capabilities/README.md#CAP-333)
+- [CAP-334: a frame's journal built only when it is read](../docs/capabilities/README.md#CAP-334)
 - [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md)
 - [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md)
 - [CAP-174: a spec that clears then inserts holds when re-run](../docs/capabilities/CAP-174.md)

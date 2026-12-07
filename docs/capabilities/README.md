@@ -874,6 +874,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [CAP-138: mutation expressions over frame streams](CAP-138.md),
   [CAP-315: every read within a transaction or through a follow](CAP-315.md).
   - **Current**: not met.
+- <a id="CAP-334"></a>**CAP-334: a frame's journal built only when it is read** · proposed · A frame that a transaction
+  gives back builds its journal only when code reads it, so that a caller that reads only the stream's outcome, or a
+  frame's bindings, pays nothing for the journals it does not read, the journal being the same when read as it is
+  built today, in mbse-schemas, in Python and TypeScript. It fixes what building every frame's journal costs
+  [CAP-318: support for decoupled code](#CAP-318)'s callers. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md).
+  - **Current**: not met. Each frame's journal is built as the frame is given back (`Transactions._given_back`), read
+    or not: mbse-diagrams' placement of the PLC example took about 400 s, against 51 s before frames carried journals.
 - <a id="CAP-324"></a>**[CAP-324: include and exclude terms](CAP-324.md)** · proposed · Two mutation term kinds,
   `Mutations.OfInclude` and `Mutations.OfExclude`, bridge to decoupled code: an include term fetches the properties and the
   adjacencies' entries it lists into each frame, for every object a symbol binds, without recursing into the objects
