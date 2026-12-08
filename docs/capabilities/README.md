@@ -623,6 +623,14 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [CAP-320: schema and value references](#CAP-320), [the Context + References + Changes cleanup proposal](../../proposals/CONTEXT-REFERENCES-CHANGES.md).
   - **Current**: met in mbse-schemas 0.33.0 (checked in its main at ea28954: CTX-01 to CTX-04 and PAR-09 to PAR-12 pass in both languages, at
     100% coverage).
+- <a id="CAP-335"></a>**CAP-335: a sub-context that keeps only named entries** · proposed · A context gives a sub-context
+  that keeps only the entries it is given the names of, a copied context as every sub-context is, so that a procedure
+  keeping a context by a language's scoping rules can drop the names a scope no longer binds, as validating a mutation
+  expression drops a reduce's symbols and keeps only what every branch of a partition binds, in mbse-schemas, in Python
+  and TypeScript. As the user decided, choosing it over a validation that never narrows its context. *Implements*
+  [FEA-033: model parameters](../features/FEA-033.md). *Relates to* [CAP-319: contexts as schema data](#CAP-319), [CAP-313: parameter references valid where their parameters are assigned or bound](#CAP-313),
+  [CAP-326: ownership checked in upsert clauses](CAP-326.md).
+  - **Current**: not met. `Contexts.within` adds or replaces entries only.
 - <a id="CAP-321"></a>**[CAP-321: changes gathered as schema data](CAP-321.md)** · adopted · mbse-schemas' `Changes` gathers what a
   transaction changed as a `Changes.Transaction` value, through its builders, with no bespoke structure between: no
   `_Gathered`, and no effect expression written and translated mapping by mapping into a `Changes.Transaction`'s
