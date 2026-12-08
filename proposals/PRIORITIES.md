@@ -310,7 +310,6 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-334: a frame's journal built only when it is read](../docs/capabilities/README.md#CAP-334)
 - [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md)
 - [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md)
-- [CAP-174: a spec that clears then inserts holds when re-run](../docs/capabilities/CAP-174.md)
 - [CAP-256: a value object builder's schema relied on by type checkers](../docs/capabilities/CAP-256.md) and
   [CAP-257: Python type checkers see an object's members as its schema types them](../docs/capabilities/CAP-257.md)
 
