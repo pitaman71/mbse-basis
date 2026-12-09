@@ -415,16 +415,14 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   schema, given a host list through its builder, holds that list as a container, or is refused by name, and never holds
   nothing in its place, in mbse-schemas, in Python and TypeScript. It fixes what [CAP-107: one visitor protocol reads and writes data](CAP-107.md) and
   [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002) ask of a builder. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
-  - **Current**: not met. `store.Changes.OfProperty.Set(lambda s: s.holder("o0").name("tags").value(["a", "b"]))`
-    holds no value: the list is stored as a scalar of an unrestricted any schema, which every reader sees as empty
-    (mbse-schemas main at 808b08e).
+  - **Current**: met in mbse-schemas 0.46.0 (merged into its main as b6e2903: ANY-09 and both suites pass in both languages
+    at 100% coverage).
 - <a id="CAP-333"></a>**CAP-333: any value built-in serialization writes, it reads** · proposed · The plain form's reader
   reads a standalone value of any schema that its writer writes, a schema with no registered name among them, so that
   built-in serialization reads back everything it writes, in mbse-schemas, in Python and TypeScript. It fixes what
   [CAP-107: one visitor protocol reads and writes data](CAP-107.md) asks of the plain form's reader. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-018: no model needs code to read or write](../PRINCIPLES.md#PRI-018).
-  - **Current**: not met. `Plain.FromPlain(store).Value` refuses a value whose schema has no registered name, such as an
-    unnamed container: "a standalone value is built through the store's builder of its schema, which the store
-    registers; this one is not registered" (mbse-schemas main at 808b08e).
+  - **Current**: met in mbse-schemas 0.46.0 (merged into its main as b6e2903: PLN-20 and both suites pass in both languages
+    at 100% coverage).
 - <a id="CAP-153"></a>**[CAP-153: unions and intersections of named branches and parts](CAP-153.md)** · adopted · A union holds exactly one of its named branches and an intersection every one of its named parts, written unpacked, by name, and read flat where the schema says so. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   - **Current**: met in mbse-schemas 0.26.4 (checked in the code at 0.26.4: `HasBranch`, `HasPart`, flat unions and intersections, unique names).
 - <a id="CAP-155"></a>**[CAP-155: `unique` clauses on relation schemas govern relation cardinality](CAP-155.md)** · proposed · A relation links two or more reference objects by named links, and its `unique` clauses decide whether its entries are a set or a list and what keys them from each end. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md). *Relates to* [FEA-034: analytic behavior conventions in schema](../features/FEA-034.md).
@@ -630,7 +628,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   and TypeScript. As the user decided, choosing it over a validation that never narrows its context. *Implements*
   [FEA-033: model parameters](../features/FEA-033.md). *Relates to* [CAP-319: contexts as schema data](#CAP-319), [CAP-313: parameter references valid where their parameters are assigned or bound](#CAP-313),
   [CAP-326: ownership checked in upsert clauses](CAP-326.md).
-  - **Current**: not met. `Contexts.within` adds or replaces entries only.
+  - **Current**: met in mbse-schemas 0.47.0 as `Contexts.keeping` (checked at 249336e, merged into its main as a61ac76: CTX-05
+    and both suites pass in both languages at 100% coverage).
 - <a id="CAP-321"></a>**[CAP-321: changes gathered as schema data](CAP-321.md)** · adopted · mbse-schemas' `Changes` gathers what a
   transaction changed as a `Changes.Transaction` value, through its builders, with no bespoke structure between: no
   `_Gathered`, and no effect expression written and translated mapping by mapping into a `Changes.Transaction`'s
@@ -728,7 +727,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   mbse-expressions reads a store's data only within a transaction or through a follow, as
   [CAP-315: every read within a transaction or through a follow](CAP-315.md) has every reader do, so that it runs on mbse-schemas' current release, in Python and TypeScript.
   *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md).
-  - **Current**: to assess. CAP-315 lists mbse-expressions among the repositories not yet migrated.
+  - **Current**: met in mbse-expressions 0.17.0, which reads only within transactions and runs on mbse-schemas 0.47.0 as it is
+    (merged into its main as 1d7851a: both suites pass in both languages at 100% coverage).
 - <a id="CAP-125"></a>**[CAP-125: imperative transaction scope](CAP-125.md)** · adopted · Code that calls builders
   writes within a transaction's imperative scope, all or nothing, as an expression's terms do. *Implements*
   [FEA-030: clean mutation-based transactional API](../features/FEA-030.md).
@@ -903,8 +903,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   more than one, so that every object an upsert creates is placed by its owner and its keys, written out in the clause,
   in mbse-schemas, in Python and TypeScript. *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-139: upserts find before they create](CAP-139.md),
   [CAP-141: queries start from a referenced object](CAP-141.md).
-  - **Current**: met in mbse-schemas 0.44.0 (checked at d66d56c, merged into its main as 1f58b87: TXN-25 and both
-    suites pass in both languages at 100% coverage).
+  - **Current**: met in mbse-schemas 0.47.0, checked on request by `Transactions.validate` (checked at 249336e, merged into its
+    main as a61ac76: TXN-25 and both suites pass in both languages at 100% coverage).
 
 ### One Store interface, lazy by default
 
