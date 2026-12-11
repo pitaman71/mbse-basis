@@ -314,6 +314,14 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   - **Current**: met in mbse-expressions 0.10.0 (checked on mbse-expressions' branch `release-0.10.0` at 17d8572, on
     mbse-schemas 0.26.10: both gates at 100% in both languages, TypeScript on Node 22, 24 and 26; the corpora
     byte-identical; every tutorial re-executed, its outputs identical).
+- <a id="CAP-336"></a>**CAP-336: a Python string's named escape read without a store** · proposed · mbse-expressions'
+  Python3 dialect gives, as part of its public API, the reading of a string's `\N{...}` escape by Unicode's character
+  names, which its simplifier reads today only while simplifying a term held in a store, so that a parser holding no
+  store reads such an escape as Python does, in Python and TypeScript. It removes the one difference that mbse-programs'
+  Python 3 parser lists as blocked on a sibling (its P3PRS-03). *Implements* [FEA-024: expressions as data](../features/FEA-024.md). *Relates to*
+  [CAP-233: literals of any value](CAP-233.md).
+  - **Current**: not met. The names table is private to mbse-expressions' Python3 simplifier (mbse-expressions main at
+    5f965d8).
 - <a id="CAP-267"></a>**[CAP-267: C and C++ terms read under the ABI their holder names](CAP-267.md)** · proposed · A C
   or C++ term reads the types its standard leaves to the implementation from the ABI dialect its holder names, each
   psABI a dialect of its own holding those types as stored domains. *Implements* [FEA-024: expressions as data](../features/FEA-024.md).
