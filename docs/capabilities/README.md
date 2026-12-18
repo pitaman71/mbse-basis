@@ -1073,10 +1073,11 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 ### Program models
 
 - <a id="CAP-036"></a>**[CAP-036: complete kinds for Python, TypeScript and C and C++](CAP-036.md)** · proposed · Python's, TypeScript's and C
-  and C++'s program models have complete kinds, built and printed. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008).
+  and C++'s program models have complete kinds, built and printed. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008). *Relates to*
+  [CAP-337: the preprocessor's syntax tree separate from the language's](CAP-337.md).
   - **Current** (main, v0.3.28): met.
 - <a id="CAP-063"></a>**[CAP-063: complete kinds for Verilog and SystemVerilog](CAP-063.md)** · proposed · Verilog's and SystemVerilog's program models have complete kinds, built
-  and printed. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008).
+  and printed. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008). *Relates to* [CAP-337: the preprocessor's syntax tree separate from the language's](CAP-337.md).
   - **Current** (main, v0.3.28): met.
 - <a id="CAP-026"></a>**[CAP-026: Python, TypeScript and C and C++ read as written](CAP-026.md)** · adopted · Source code transpilers read
   Python, TypeScript and C and C++ source as written, semantically incorrect code included, through a pinned parser
@@ -1136,6 +1137,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-087"></a>**[CAP-087: definitions resolve names](CAP-087.md)** · proposed · Each language's definitions read a tree into the entities and scopes it declares, and resolve a
   name from a syntax node, by the language's own scoping rules. *Implements* [FEA-008: expressive program models](../features/FEA-008.md).
   - **Current** (main, v0.3.28): met for Ccpp, Python, TypeScript and Verilog.
+- <a id="CAP-337"></a>**[CAP-337: the preprocessor's syntax tree separate from the language's](CAP-337.md)** · proposed · C's and C++'s
+  preprocessing directives and Verilog's and SystemVerilog's compiler directives are modeled in a syntax tree of their
+  own, separate from the language's syntax tree, as their standards define two separate languages over tokens. Until
+  it is met, the current model, in which a conditional directive is a syntax node of the language's syntax tree whose
+  branches hold whole items or statements, stays as it is and is not extended, as the user decided. *Implements*
+  [FEA-008: expressive program models](../features/FEA-008.md). *Relates to* [CAP-036: complete kinds for Python, TypeScript and C and C++](CAP-036.md), [CAP-063: complete kinds for Verilog and SystemVerilog](CAP-063.md).
+  - **Current**: not met.
 
 ### Code generation and the model trace
 
