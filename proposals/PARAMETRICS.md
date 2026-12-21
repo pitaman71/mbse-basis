@@ -198,8 +198,8 @@ Each capability is one increment of [FEA-033: model parameters](../docs/features
    CAP-312, because the caller's scope assigns the parameters, so they may proceed beside steps 4 to 6.
 8. [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md), in the
    code generators and mbse-programs. Its [design](../docs/capabilities/CAP-163.md#design) stages the work: an
-   expression's own parameter assignments first, then a model's and a pattern's, then applications, mbse-programs and
-   generation.
+   expression's own parameter assignments first, then a model's and those of a pattern that a transaction runs, then
+   applications, mbse-programs and generation.
 
 ## Open questions
 
