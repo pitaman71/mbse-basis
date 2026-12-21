@@ -128,6 +128,15 @@ principles run and check ([PRI-036: every program in a skill is complete and run
   or `typescript5/`), under the installed package's root (Python: the `site-packages` directory that holds `mbse/`;
   npm: the package's directory), where the package ships that file; otherwise
   `https://github.com/pitaman71/<repo>/blob/main/<path>`." A repository's `CLAUDE.md` is `@AGENTS.md` and nothing more.
+- **Language that parses well.** As the user decided: "Prefer language that parses well for both humans and agents. In
+  particular, avoid speaking and recording ideas in AI-speak, which tends to decay to noun phrases like 'mbse-programs'
+  corpora in the one written form for references' and 'a frame's journal built only when it's read'. Using a noun
+  phrase in place of a sentence is not only poor grammar, but lacking a verb and/or direct/indirect objects distinct
+  from a subject, they really don't convey what happened the way a properly formed sentence does. Titles especially in
+  PRs should say what happened, or what something does, with a subject, a verb and an object. Define a term the first
+  time it appears, or link to its definition in the vocabulary. Use canonical terminology from
+  [the vocabulary](VOCABULARY.md). Coined and borrowed terms are a red flag. This applies to documents, pull requests,
+  commit messages and reports to the user, and to item titles written or retitled from now on."
 
 ## Other documents
 
