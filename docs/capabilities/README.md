@@ -588,7 +588,10 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-330"></a>**CAP-330: mbse-programs' corpora in the one written form for references** · proposed ·
   mbse-programs' conformance corpora write each reference in the one form that
   [CAP-316: one written form for references](CAP-316.md) gives, so that every repository's corpora read alike. *Implements* [FEA-033: model parameters](../features/FEA-033.md).
-  - **Current**: not met. Seven files of its corpora hold `$ref` (its checkout at 4e79ca0).
+  - **Current**: met in mbse-programs 0.7.0 (checked in its main at 38ec2b0, tag `v0.7.0`: no file under
+    `conformance/` holds `$ref`; no key of its 14 JSON corpora is `$ref` or a link's `ref`; each of their 28 object
+    references is a link's `reference` holding `{"path": P}`; and the Python and TypeScript corpora are
+    byte-identical).
 - <a id="CAP-312"></a>**[CAP-312: a parameter reference in place of anything with a schema](CAP-312.md)** · adopted ·
   Wherever mbse-schemas expects something of a schema, a parameter reference may stand in its place, the expected schema
   given by the context; it is read through `Visitors.OfAny.as_parameter()`, written marked, and a parameter given the
