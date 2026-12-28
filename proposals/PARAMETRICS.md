@@ -45,13 +45,13 @@ The user decided these rules:
   object, through a parameter binding ([VOC-038: parameter binding](../docs/VOCABULARY.md#VOC-038)).
 - **A model holds its parameter assignments in a context**: "(a) is the correct version", of the options that
   [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md#decided)'s design offered. mbse-schemas removes
-  `Parametrics.AssignsValue`, `Parametrics.BindsObject` and `Parametrics.extend`, with the commit check that refuses a
-  parameter assignment or a parameter binding of a parameter that the object's schema does not declare. A model that
+  `Parametrics.extend`, and keeps the generic relations `Parametrics.AssignsValue` and `Parametrics.BindsObject`, with
+  the commit check that refuses a parameter assignment or a parameter binding of a parameter that the object's schema
+  does not declare, as the user decided. A model that
   assigns values to parameters or binds them holds its parameter assignments and parameter bindings in an ordinary
   property of its own schema, whose schema is `Contexts.OfContext`, and the model declares that property in its own
-  install. No validation resolves a parameter reference through the removed entries (mbse-schemas' PAR-12), so that
-  their removal takes away nothing that works today; the only checks that read them check the entries themselves, and go
-  with them. `Provenance.extend` is a helper of the same kind, which gives a schema the adjacencies through which its
+  install. No validation resolves a parameter reference through `Parametrics.AssignsValue` or `Parametrics.BindsObject`
+  entries (mbse-schemas' PAR-12). `Provenance.extend` is a helper of the same kind, which gives a schema the adjacencies through which its
   objects hold their records; this decision does not cover it, and whether it stays is undecided.
 - **Parameter bindings and symbol bindings**: "Parameter binding and symbol binding have different meanings and should
   be used as phrases, not just "binding"." A frame holds a symbol binding for each of its symbols, to an object or to a
@@ -198,8 +198,8 @@ Each capability is one increment of [FEA-033: model parameters](../docs/features
    [CAP-181: parameters wherever literals may appear](../docs/capabilities/CAP-181.md), which asked for the same of
    literals alone, and [CAP-314: parameters assigned or bound by the data objects their schema governs](../docs/capabilities/README.md#CAP-314), whose generic
    relations a dialect's own statements replace.
-5. The removal of `Parametrics.AssignsValue`, `Parametrics.BindsObject` and `Parametrics.extend` from mbse-schemas, a
-   change to the Parametrics API, as the user decided (Decided, "A model holds its parameter assignments in a
+5. The removal of `Parametrics.extend` from mbse-schemas, a change to the Parametrics API, which keeps
+   `Parametrics.AssignsValue` and `Parametrics.BindsObject`, as the user decided (Decided, "A model holds its parameter assignments in a
    context"). The mbse-programs port, which it waited for, is released, and it is the first stage of
    [CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-343.md#design).
 6. [CAP-114: parameter bindings are substituted and checked](../docs/capabilities/CAP-114.md), superseded by CAP-313: substituting is what a traversal keeping a
