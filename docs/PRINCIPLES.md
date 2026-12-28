@@ -42,8 +42,10 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   traces serialize, reflect and compare like any other data. *Serves* [QUA-001: AI and humans in the loop](QUALITIES.md#QUA-001), [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
   *Applied in*: the plain schemas of schemas (mbse-schemas); kinds (mbse-programs); traces (mbse-patterns 0.9.1).
   *Not yet applied*: mbse-expressions ([PRI-018: no model needs code to read or write](#PRI-018)).
-- <a id="PRI-004"></a>**PRI-004: visitor protocols are the preferred way to access schema-governed data** · adopted · For kind X: `Visitors.OfX` is the one protocol through which code reads and writes a value of
-  X, whether or not it knows the schema; `Proxies.OfX` defines `Spec`, `Builder` and `Data`, and both data instances
+- <a id="PRI-004"></a>**PRI-004: visitor protocols are the preferred way to access schema-governed data** · adopted · For kind X: `Visitors.OfX` is the protocol through which code reads and writes a value of X
+  without knowing its schema. "Schema-aware code needs not use the Visitor protocol. Schema-opaque code should use
+  Visitors protocol. And code should be written at a schema-opaque level unless doing so exacts a performance or
+  complexity cost that is unresolvable with modest additional effort." `Proxies.OfX` defines `Spec`, `Builder` and `Data`, and both data instances
   and builders implement `Visitors.OfX`. Algorithms receive a visitor and pull through it; a value never writes itself
   into a visitor. Whether a write takes effect is the visitor's mode: data instances visit read-only, a write in
   read-only mode raises, and a read-only static view of the protocol types the code that must not write. Visitors pass
