@@ -59,6 +59,7 @@ Design: [parametrics](PARAMETRICS.md), in its order of work. Related: [INI-014: 
 changes cleanup](#ini-014--context--references--changes-cleanup), the contexts that validation and simplification take.
 
 - [CAP-311: references stabilized](../docs/capabilities/README.md#CAP-311): met
+- [CAP-316: one written form for references](../docs/capabilities/README.md#CAP-316): met
 - [CAP-312: a parameter reference in place of anything with a schema](../docs/capabilities/README.md#CAP-312): met
 - [CAP-314: parameters assigned or bound by the data objects their schema governs](../docs/capabilities/README.md#CAP-314): superseded by CAP-313
 - [CAP-313: parameter references valid where their parameters are assigned or bound](../docs/capabilities/README.md#CAP-313): met
