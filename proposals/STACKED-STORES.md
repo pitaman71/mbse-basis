@@ -189,7 +189,10 @@ with its layer and drives the transaction over what its layer holds.
 "I envisioned the interpreter working on a streaming basis", with nothing held and nothing raised ("why do we need to
 raise at all?"; "why we are holding on to '_given' instead of streaming each frame out as it is generated"). "I want
 store.transaction to return a callable that can be invoked on a frame stream", named for what it is: "Probably best to
-call it `store.transduce()`". So:
+call it `store.transduce()`". A transaction given as a callable also serves a language without Python's scopes: "not
+all programming languages support contexts in the Pythonic sense. To that end an equivalent API would be for
+Store.transaction to take a callback expecting a single argument bearing a stream of frames and returning a (possibly
+empty) stream of frames." So:
 
 - `store.transduce(spec)` takes the callback that builds a transaction's expression and gives a callable; nothing is
   executed until it is called. Called on a stream of `References.OfFrame` values (none: one empty frame), it gives a
