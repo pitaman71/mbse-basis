@@ -118,7 +118,7 @@ principles run and check ([PRI-036: every program in a skill is complete and run
   them, as the user decided on 2026-11-01: "AGENTS.md instructs the agents on a consistent priority of files that must
   be read. Do not enumerate specific items within the documents that must be read." and "Agents *must* read these docs
   before doing any work: mbse-basis/docs/README.md, mbse-basis/docs/PRINCIPLES.md, mbse-basis/features/README.md,
-  mbse-basis/capabilities/README.md. VOCAULBARY.md, PRIORITIES.md, QUALITIES.md may be read selectively or on
+  mbse-basis/capabilities/README.md. VOCABULARY.md, PRIORITIES.md, QUALITIES.md may be read selectively or on
   demand." It carries two rules of its own, each word for word as here, so that a repository copies them verbatim:
   "Never write to `~/.claude/projects/*/memory/` or any hidden memory: what is worth keeping goes in the repository."
   and, for the shorthand a link out of a skill or a source comment takes (Rules for writing items, "A link is a link"):

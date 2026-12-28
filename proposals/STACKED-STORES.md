@@ -69,11 +69,11 @@ each transaction itself, loading each object it reads by a request of its own, a
   > single round trip.
   >
   > - minor adjustments to the vocabulary of mutations may be needed to facilitate inter-layer cooperation
-  > - mutation transacations are always processed in streaming fashion
+  > - mutation transactions are always processed in streaming fashion
   > - client code sends a mutation transaction in which embedded queries mix reads, computations, and writes of paths,
   >   properties, adjacencies
   > - client code receives a stream of frames as the fundamental result
-  > - any errors that occur duriung processing are annotated on frames
+  > - any errors that occur during processing are annotated on frames
   > - in the case of an unresolvable error that occurs partway through interpreting the mutation expression, a
   >   partially bound frame is a preferred result
   >
