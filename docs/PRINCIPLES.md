@@ -167,8 +167,11 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   DynamoDB maps, whose numbers would lose `1` against `1.0`
   ([CAP-289: journals kept in DynamoDB](capabilities/README.md#CAP-289)).
 - <a id="PRI-025"></a>**PRI-025: never guess the schema** · adopted · "Never guess the schema": what a value is, is never inferred from
-  the shape of its data. A reader tracks the expected schema as context while traversing wire data, and the wire
-  names a value's schema wherever that context leaves it open. *Relates to* [PRI-026: serialization through the
+  the shape of its data. A reader tracks the expected schema as context while traversing wire data. As the user put
+  the rule, which holds in every case: "wire format should serialize a data reference with a schema reference if the
+  schema is in any way ambiguous given the current data node and the schema expected by the parser at that node. If
+  the schema can be unambiguously determined then the data reference needs not carry the schema reference with it."
+  *Relates to* [PRI-026: serialization through the
   visitor protocol](#PRI-026), [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004).
   *Applied in*: mbse-schemas 0.26.3, a value of an `OfAny` restricted to several schemas wrapped by its kind and
   schema, bare only where one of its schemas takes its plain form ([CAP-069: wire format shorthand (scalars)](capabilities/CAP-069.md)).

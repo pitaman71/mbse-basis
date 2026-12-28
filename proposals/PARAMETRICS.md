@@ -33,11 +33,11 @@ The user decided these rules:
 - **`References` as the point of entry**: "can we use Refeences.py/ts as a designated point of entry to avoid a broader
   overhaul? Perhaps we can minimize ripple effects to other repositories by ensuring referenes are first-class citizens
   of the framework."
-- **The wire format**: "wire format should serialize a data reference with a schema reference if the schema is in any
-  way ambiguous given the current data node and the schema expected by the parser at that node. If the schema can be
-  unambiguously determined then the data reference needs not carry the schema reference with it." This is
-  [PRI-025: never guess the schema](../docs/PRINCIPLES.md#PRI-025) and
-  [PRI-026: serialization through the visitor protocol](../docs/PRINCIPLES.md#PRI-026), applied to references.
+- **The wire format**: "I believe we already have a durable principle in place that makes "never guess the schema"
+  concrete in this and all cases". A reference is written by the wire rule of
+  [PRI-025: never guess the schema](../docs/PRINCIPLES.md#PRI-025), which the user stated: it carries a reference to its schema
+  wherever the schema that the parser expects at its node leaves it ambiguous. It is written through the visitor
+  protocol, as [PRI-026: serialization through the visitor protocol](../docs/PRINCIPLES.md#PRI-026) requires.
 - **Stacked stores in parallel**: "We should plan the work to stabilize references so that the stacked stores work can
   resume in paralell asap."
 - **Values are assigned, objects bound**: "Values are not bound. Values are assigned." A parameter is assigned a value,
