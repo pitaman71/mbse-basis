@@ -12,20 +12,6 @@ than in each repository's design document.
 
 ## Index
 
-### Equivalent implementations
-
-These four were conventions every repository follows rather than increments of one release, and became principles
-that reinforce [FEA-019: equivalent implementations](../features/README.md#FEA-019). Their IDs and entries stay, so that citations still resolve.
-
-- <a id="CAP-024"></a>**CAP-024: the same conformance corpora** · superseded by [PRI-037: the same conformance corpora](../PRINCIPLES.md#PRI-037) · Every repository's
-  Python and TypeScript implementations pass the same conformance corpora.
-- <a id="CAP-030"></a>**CAP-030: the same cases in both languages** · superseded by [PRI-038: the same cases in both languages](../PRINCIPLES.md#PRI-038) · Every
-  repository's tests and tutorials hold the same cases in both languages.
-- <a id="CAP-031"></a>**CAP-031: 100% coverage of both** · superseded by [PRI-039: 100% coverage of both](../PRINCIPLES.md#PRI-039) · Every repository's tests
-  cover 100% of both implementations.
-- <a id="CAP-032"></a>**CAP-032: deliberate differences listed** · superseded by [PRI-040: deliberate differences listed](../PRINCIPLES.md#PRI-040) · Each deliberate
-  difference between a repository's implementations is listed in its `docs/EQUIVALENCE.md`.
-
 ### Open-world models
 
 - <a id="CAP-025"></a>**[CAP-025: nothing mandatory but by constraint](CAP-025.md)** · proposed · Nothing in a schema's content is mandatory but by
@@ -1230,8 +1216,6 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   models through Python3 source: schemas to source and back give the same schemas, and source to schemas and back the
   same source, given the same decisions. *Implements* [FEA-022: code generation](../features/README.md#FEA-022), [FEA-017: AI in the loop via the model trace](../features/README.md#FEA-017), [FEA-018: humans in the loop via the model trace](../features/README.md#FEA-018).
   - **Current**: met for schemas' types (mbse-codegen-python's `Types`: the round trips are laws, tested both ways).
-- <a id="CAP-040"></a>**CAP-040: every generation ambiguity a parameter** · superseded by [FEA-021: every generation ambiguity a parameter](../features/FEA-021.md) · Every
-  ambiguity in generation is a parameter of the step that resolves it. It is a feature, not an increment of one.
 
 - <a id="CAP-162"></a>**[CAP-162: Python dataclasses translated to and from schemas](CAP-162.md)** · proposed · Python dataclasses are read as the schemas they describe, in an install, and schemas written back as dataclasses, through `ast` trees. *Implements* [FEA-022: code generation](../features/README.md#FEA-022).
   - **Current**: met since mbse-schemas 0.1.0, Python only; built through an install since 0.23.0 (checked in the
@@ -1619,13 +1603,13 @@ values ([FEA-007: property kinds](../features/FEA-007.md)).
 
 | Earlier | Now | Earlier | Now | Earlier | Now |
 |---|---|---|---|---|---|
-| C-001 | [CAP-024: the same conformance corpora](#CAP-024) | C-008 | [CAP-031: 100% coverage of both](#CAP-031) | C-015 | [CAP-038: every construct of Python's standards](CAP-038.md) |
-| C-002 | [CAP-025: nothing mandatory but by constraint](#CAP-025) | C-009 | [CAP-032: deliberate differences listed](#CAP-032) | C-016 | [CAP-039: schemas round-trip through Python3](CAP-039.md) |
-| C-003 | [CAP-026: Python, TypeScript and C and C++ read as written](CAP-026.md) | C-010 | [CAP-033: undeclared properties preserved](#CAP-033) | C-017 | [CAP-040: every generation ambiguity a parameter](#CAP-040) |
+| C-001 | [PRI-037: the same conformance corpora](../PRINCIPLES.md#PRI-037) | C-008 | [PRI-039: 100% coverage of both](../PRINCIPLES.md#PRI-039) | C-015 | [CAP-038: every construct of Python's standards](CAP-038.md) |
+| C-002 | [CAP-025: nothing mandatory but by constraint](#CAP-025) | C-009 | [PRI-040: deliberate differences listed](../PRINCIPLES.md#PRI-040) | C-016 | [CAP-039: schemas round-trip through Python3](CAP-039.md) |
+| C-003 | [CAP-026: Python, TypeScript and C and C++ read as written](CAP-026.md) | C-010 | [CAP-033: undeclared properties preserved](#CAP-033) | C-017 | [FEA-021: every generation ambiguity a parameter](../features/FEA-021.md) |
 | C-004 | [CAP-027: Python3 source generated from schemas](CAP-027.md) | C-011 | [CAP-034: schemas specialized by classifier intersection and union](#CAP-034) | C-018 | [CAP-041: every kind of participant](#CAP-041) |
 | C-005 | [CAP-028: layered interaction models](#CAP-028) | C-012 | [CAP-035: schema evolution](#CAP-035) | C-019 | [CAP-042: data generated from constraints](CAP-042.md) |
 | C-006 | [CAP-029: three-valued constraint checking](CAP-029.md) | C-013 | [CAP-036: complete kinds for Python, TypeScript and C and C++](CAP-036.md) | C-020 | [CAP-043: constraints resolved in any direction](#CAP-043) |
-| C-007 | [CAP-030: the same cases in both languages](#CAP-030) | C-014 | [CAP-037: Python and TypeScript trees as faithful as the reference front end's](CAP-037.md) | C-021 | [CAP-044: Verilog and SystemVerilog read by slang](CAP-044.md) |
+| C-007 | [PRI-038: the same cases in both languages](../PRINCIPLES.md#PRI-038) | C-014 | [CAP-037: Python and TypeScript trees as faithful as the reference front end's](CAP-037.md) | C-021 | [CAP-044: Verilog and SystemVerilog read by slang](CAP-044.md) |
 
 [CAP-001: no-code index view](CAP-001.md) to [CAP-023: relation inspector, read-only](CAP-023.md) kept the IDs they had in the workspace's former `VISUALIZATION.md`.
 

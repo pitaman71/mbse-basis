@@ -128,7 +128,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   code, gated by each language's coverage tool: statements and branches in Python; statements, branches, functions
   and lines in TypeScript. A gap is closed by an assertion in the shared case, in both suites under the same ID, or by
   removing the code no input reaches from both; never by excluding it. *Governs* the work. *Serves* [QUA-006: the same in every language](QUALITIES.md#QUA-006).
-  *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019). Formerly [CAP-031: 100% coverage of both](capabilities/README.md#CAP-031).
+  *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019).
   - **Current**: met in mbse-schemas, mbse-expressions and mbse-patterns; to assess in mbse-codegen-python;
     mbse-programs: met for the ported languages; 0.3's set-aside code is excluded from the coverage gates until the
     port removes it (its Stage 6, in progress).
@@ -367,21 +367,20 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   pass the same conformance corpora (CONF suites): the same names, errors and messages, and byte-identical JSON (the
   same keys, key order, float formatting, escapes and whitespace); each implementation reads the other's output back
   into the same values. *Governs* the product. *Serves* [QUA-006: the same in every language](QUALITIES.md#QUA-006). *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019).
-  Formerly [CAP-024: the same conformance corpora](capabilities/README.md#CAP-024).
   - **Current**: met in mbse-schemas, mbse-expressions and mbse-patterns; to assess in mbse-codegen-python;
     mbse-programs: met for the ported languages; 0.3's set-aside code is excluded from the corpora until the port
     removes it (its Stage 6, in progress).
 - <a id="PRI-038"></a>**PRI-038: the same cases in both languages** · proposed · Every repository's tests and tutorials hold the
   same cases in both languages: the same suites and case IDs, in the same order, with the same assertions; and every
   notebook anchor a skill links (`#Tnn.k`, or a test's case ID) exists in both twins. *Governs*
-  the work. *Serves* [QUA-006: the same in every language](QUALITIES.md#QUA-006). *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019). Formerly [CAP-030: the same cases in both languages](capabilities/README.md#CAP-030).
+  the work. *Serves* [QUA-006: the same in every language](QUALITIES.md#QUA-006). *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019).
   - **Current**: met in mbse-schemas, mbse-expressions and mbse-patterns; to assess in mbse-codegen-python;
     mbse-programs: met for the ported languages; 0.3's set-aside cases and tutorials are excluded until the port
     removes them (its Stage 6, in progress).
 - <a id="PRI-040"></a>**PRI-040: deliberate differences listed** · proposed · Each deliberate difference between a repository's
   implementations, one its languages force, is listed in its `docs/EQUIVALENCE.md` and in both test plans, with the
   cases that assert it; a difference not listed is a bug. *Governs* the product. *Serves* [QUA-006: the same in every language](QUALITIES.md#QUA-006).
-  *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019). Formerly [CAP-032: deliberate differences listed](capabilities/README.md#CAP-032).
+  *Relates to* [FEA-019: equivalent implementations](features/README.md#FEA-019).
   - **Current**: met in mbse-schemas, mbse-expressions and mbse-patterns; to assess in mbse-codegen-python;
     mbse-programs: met for the ported languages; 0.3's set-aside code is excluded until the port removes it (its
     Stage 6, in progress).
