@@ -38,8 +38,7 @@ adopted before it is met. Features may overlap on purpose.
   *Confers* [QUA-001: AI and humans in the loop](../QUALITIES.md#QUA-001).
 - <a id="FEA-019"></a>**FEA-019: equivalent implementations** · proposed · external · Every model and every operation on it means the same in every
   implementation language: Python and TypeScript give the same results, errors and wire format. *Confers* [QUA-006: the same in every language](../QUALITIES.md#QUA-006).
-  Principles reinforce it rather than capabilities: [PRI-028: both implementations change together](../PRINCIPLES.md#PRI-028) and [PRI-037: the same conformance corpora](../PRINCIPLES.md#PRI-037) to [PRI-040: deliberate differences listed](../PRINCIPLES.md#PRI-040),
-  which superseded its capabilities [CAP-024: the same conformance corpora](../capabilities/README.md#CAP-024) and [CAP-030: the same cases in both languages](../capabilities/README.md#CAP-030) to [CAP-032: deliberate differences listed](../capabilities/README.md#CAP-032).
+  Principles reinforce it rather than capabilities: [PRI-028: both implementations change together](../PRINCIPLES.md#PRI-028) and [PRI-037: the same conformance corpora](../PRINCIPLES.md#PRI-037) to [PRI-040: deliberate differences listed](../PRINCIPLES.md#PRI-040).
 - <a id="FEA-020"></a>**[FEA-020: refinable models](FEA-020.md)** · adopted · external · All models allow refinements to be added, closing details in
   a targeted and agile manner. *Confers* [QUA-002: open-world models](../QUALITIES.md#QUA-002).
 
@@ -51,7 +50,7 @@ specifications.
 - <a id="FEA-021"></a>**[FEA-021: every generation ambiguity a parameter](FEA-021.md)** · proposed · external · Every
   ambiguity in generation is a parameter of the step that resolves it, decided by a human, an agent or a policy chosen
   up front, and kept in the trace. *Confers* [QUA-001: AI and humans in the loop](../QUALITIES.md#QUA-001). *Relates to*
-  [PRI-014: every ambiguity a decision](../PRINCIPLES.md#PRI-014). Formerly CAP-040.
+  [PRI-014: every ambiguity a decision](../PRINCIPLES.md#PRI-014).
 - <a id="FEA-059"></a>**FEA-059: transforms of models, applied step by step and certified** · proposed · external ·
   Models are rewritten by transforms, each a prototype, a procedure and its parameters, applied to the caller's
   visitors one step at a time, every application certified in a history, and a rerun reusing earlier decisions.
