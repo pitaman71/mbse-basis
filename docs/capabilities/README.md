@@ -144,6 +144,18 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 
 ### Expressions as data
 
+- <a id="CAP-339"></a>**CAP-339: input and output information is represented as layers in graph form** · proposed · A transform's input and output information is represented as layers in graph form, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "representing input and output information as layers in graph form". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
+- <a id="CAP-340"></a>**CAP-340: intermediate information is represented as layers in graph form** · proposed · The intermediate information of a transform is represented as layers in graph form, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "representing intermediate information as layers in graph form". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
+- <a id="CAP-341"></a>**CAP-341: operations on concurrent layer models run efficiently** · proposed · Operations on concurrent layer models run efficiently, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "efficient operations on concurrent layer models". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
+- <a id="CAP-342"></a>**CAP-342: any algorithm is refactored into pattern-transduction steps** · proposed · Any algorithm can be refactored into pattern-transduction steps, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "refactoring any algorithm into pattern-transduction steps". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
 - <a id="CAP-095"></a>**[CAP-095: Basic terms as data](CAP-095.md)** · proposed · Constraints are written as terms of Basic's core vocabulary, total and pure so that any is also a
   constraint, and are validated, stored, serialized and compared as any value of their schemas. *Implements* [FEA-024: expressions as data](../features/FEA-024.md).
   - **Current** (main, v0.5.4): met.
