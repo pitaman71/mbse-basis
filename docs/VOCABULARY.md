@@ -139,7 +139,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   ([CAP-313: parameter references valid where their parameters are assigned or bound](capabilities/README.md#CAP-313)). In
   mbse-expressions, an expression root holds parameter bindings for parameters that it declares, and an application
   holds them for the parameters of the definition that it applies
-  ([CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](capabilities/CAP-163.md),
+  ([CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](capabilities/CAP-343.md),
   [the parametrics proposal](../proposals/PARAMETRICS.md#assigned-and-bound)). A parameter reference to a parameter
   for an object resolves through a parameter binding in its scope. A parameter binding is not a symbol binding
   ([VOC-037: symbol binding](#VOC-037)), as the user decided: "Parameter binding and symbol binding have different
