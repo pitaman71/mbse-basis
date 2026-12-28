@@ -22,24 +22,24 @@ The user decided these rules:
   value, and a parameter for an object where its scope binds it to an object. The user later chose three results in
   place of invalid for a reference that its context leaves unassigned and unbound: "invalid, partial (and valid), bound
   (and valid)" ([CAP-313: parameter references valid where their parameters are assigned or bound](../docs/capabilities/CAP-313.md#decided)).
-- **Simplification**: "at simplification time a reference to an unbound parameter are left in the residual, allowing
+- **Simplification**: "at simplification time a reference to an unbound parameter is left in the residual, allowing
   ancestors to potentially simplify that out if possible."
-- **Code generation**: "at codegen time, parameters should be encoded in constructs idiomatic to the langauge (such as
+- **Code generation**: "at codegen time, parameters should be encoded in constructs idiomatic to the language (such as
   C++ `template`s, C `define`, SV `parameter` or `define`, Python generics, etc.)"
 - **Capabilities quantify the feature**: "At the feature level support for parameter references anywhere is a work in
   progress quantified by capabilities that once fully fulfilled make it universal."
 - **Simpler, not more complicated**: "I would also like us to exploit this ground-level design to make implementation
   much simpler rather than more complicated."
-- **`References` as the point of entry**: "can we use Refeences.py/ts as a designated point of entry to avoid a broader
-  overhaul? Perhaps we can minimize ripple effects to other repositories by ensuring referenes are first-class citizens
+- **`References` as the point of entry**: "can we use References.py/ts as a designated point of entry to avoid a broader
+  overhaul? Perhaps we can minimize ripple effects to other repositories by ensuring references are first-class citizens
   of the framework."
-- **The wire format**: "wire format should serialize a data reference with a schema reference if the schema is in any
-  way ambiguous given the current data node and the schema expected by the parser at that node. If the schema can be
-  unambiguously determined then the data reference needs not carry the schema reference with it." This is
-  [PRI-025: never guess the schema](../docs/PRINCIPLES.md#PRI-025) and
-  [PRI-026: serialization through the visitor protocol](../docs/PRINCIPLES.md#PRI-026), applied to references.
+- **The wire format**: "I believe we already have a durable principle in place that makes "never guess the schema"
+  concrete in this and all cases". A reference is written by the wire rule of
+  [PRI-025: never guess the schema](../docs/PRINCIPLES.md#PRI-025), which the user stated: it carries a reference to its schema
+  wherever the schema that the parser expects at its node leaves it ambiguous. It is written through the visitor
+  protocol, as [PRI-026: serialization through the visitor protocol](../docs/PRINCIPLES.md#PRI-026) requires.
 - **Stacked stores in parallel**: "We should plan the work to stabilize references so that the stacked stores work can
-  resume in paralell asap."
+  resume in parallel asap."
 - **Values are assigned, objects bound**: "Values are not bound. Values are assigned." A parameter is assigned a value,
   through a parameter assignment ([VOC-040: parameter assignment](../docs/VOCABULARY.md#VOC-040)), and bound to an
   object, through a parameter binding ([VOC-038: parameter binding](../docs/VOCABULARY.md#VOC-038)).
@@ -173,12 +173,12 @@ simplification leaves it in the residual.
 A reference is written in the plain form as any value object is. Where the schema that the reader expects at a node
 already says that the node holds a reference, the reference is written bare. Where the reader could take the node for a
 value of the expected schema, the reference carries a reference to its schema, as the user's wire rule requires. The
-plain form uses one written form for references, in place of the forms it uses today (`{"reference": ...}` in effects,
-`{"ref": ...}` in documents' specs, and `$ref` in the nested expression form). The written form keeps a reference to a
+plain form uses one written form for references, in place of the forms it replaced (`{"ref": ...}` in documents' specs
+and `$ref` in the nested expression form); a link's property is `reference`. The written form keeps a reference to a
 schema object, which is reached from the singleton `"."`, apart from a reference to data, because the two resolve
 differently: a reference to a schema object through the store's schemas, and a reference to data through its objects.
 Changing the written form changes the conformance corpora of mbse-schemas, mbse-rest, mbse-expressions and
-mbse-programs, the only data written in the forms it replaces, which are regenerated
+mbse-programs, the only data written in the forms it replaced, which are regenerated
 ([CAP-316: one written form for references](../docs/capabilities/CAP-316.md)).
 
 ## Capabilities

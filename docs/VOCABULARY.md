@@ -110,7 +110,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
 [mbse-schemas](#mbse-schemas), below.
 
 - <a id="VOC-035"></a>**VOC-035: visitor** · adopted · **Visitor**: the protocol through which code reads and writes a
-  value of one kind, `Visitors.OfX` for kind X ([PRI-004: one visitor protocol per kind](PRINCIPLES.md#PRI-004),
+  value of one kind, `Visitors.OfX` for kind X ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004),
   [FEA-025: serialization behavior conventions in schema](features/FEA-025.md)). As the user decided: "Visitor is a
   protocol pure and simple. Proxy implements that protocol using dynamic classes. Codegen implements the protocol as
   generated `Builder` claseses." A proxy is mbse-schemas' implementation (under [mbse-schemas](#mbse-schemas), below),
@@ -122,7 +122,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   ([FEA-022: code generation](features/README.md#FEA-022)). As the user decided, "Codegen implements the protocol as
   generated `Builder` claseses." [PRI-019: fluent builder syntax](PRINCIPLES.md#PRI-019) names the syntax in which code
   writes a model through the protocol, whether it writes through a generated `Builder` or through a proxy, whose
-  dynamic classes include a `Builder` of their own ([PRI-004: one visitor protocol per kind](PRINCIPLES.md#PRI-004)).
+  dynamic classes include a `Builder` of their own ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)).
 - <a id="VOC-037"></a>**VOC-037: symbol binding** · adopted · **Symbol binding**: what a frame holds for each of its
   symbols, the object, or the parameter, that the symbol stands for in that result of a transaction
   ([FEA-027: mutations as queries](features/FEA-027.md),
@@ -152,7 +152,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   list of transactions as they were submitted, replayed by executing each again
   ([CAP-129: journals replayed by execution](capabilities/CAP-129.md)). In mbse-journals, a journal records the changes
   that the transactions made ([CAP-271: the journal language](capabilities/README.md#CAP-271)): as the user put it,
-  "journals store changes", and "journals store journal trransactions which store changes". The two records differ, as
+  "journals store changes", and "journals store journal transactions which store changes". The two records differ, as
   the user decided: "Mutation-transaction streams and change journals are not the same language - yet." A journal's
   elements are transactions, as the user decided: "Journals comprise transactions." *Never*: "journal entry".
 - <a id="VOC-040"></a>**VOC-040: parameter assignment** · adopted · **Parameter assignment**: what gives a parameter
@@ -164,6 +164,25 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   mbse-expressions, an expression root and an application hold parameter assignments as they hold parameter bindings
   ([the parametrics proposal](../proposals/PARAMETRICS.md#assigned-and-bound)). A parameter reference to a parameter
   for a value resolves through a parameter assignment in its scope. *Never*: "binding a value", "a value bound".
+- <a id="VOC-041"></a>**VOC-041: schema-aware code** · adopted · **Schema-aware code**: code that knows the schema
+  of the data it reads or writes, and names its properties, adjacencies and kinds, as a generated proxy or a bespoke
+  class does. It need not use the visitor protocol
+  ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)), and is written only where schema-opaque code would cost too
+  much ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](PRINCIPLES.md#PRI-047)).
+- <a id="VOC-042"></a>**VOC-042: schema-opaque code** · adopted · **Schema-opaque code**: code that reads or writes
+  data of any schema without knowing it, through the visitor protocol
+  ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)), as serialization, comparison and validation do. Code is
+  written schema-opaque by default ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](PRINCIPLES.md#PRI-047)).
+- <a id="VOC-043"></a>**VOC-043: coupled code** · adopted · **Coupled code**: code that runs inside a store's mutation
+  expressions, on the frames that a transaction streams, as `store.transduce` runs it. As the user defined it:
+  "Coupled code "Transducers" - occurs inside of mutation expressions and can be re-executed whenever frame changes
+  arrive." *Relates to* [VOC-044: decoupled code](#VOC-044).
+- <a id="VOC-044"></a>**VOC-044: decoupled code** · adopted · **Decoupled code**: code that runs outside a store's
+  mutation expressions, on the frames that a transaction gave back. As the user defined it: "Decoupled code - occurs
+  outside of mutation expressions using data provided by a store in a frame that survives beyond the transaction,
+  with no particular guarantee about the "freshness" of that data." [CAP-318: support for decoupled code](capabilities/CAP-318.md) supports it.
+  *Relates to* [VOC-043: coupled code](#VOC-043).
+
 ## Modeling constructs
 
 Links are relative to a polyrepo checkout, each repository beside mbse-basis, and read its `main` unless marked.
@@ -340,7 +359,7 @@ that define it.
   dynamic classes, so that a program uses a schema without generated code. A proxy's data instances visit read-only,
   and its builders are writable.
   [FEA-025: serialization behavior conventions in schema](features/FEA-025.md);
-  [PRI-004: one visitor protocol per kind](PRINCIPLES.md#PRI-004),
+  [PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004),
   [PRI-010: proxies and generated code read alike](PRINCIPLES.md#PRI-010),
   [CAP-107: one visitor protocol reads and writes data](capabilities/CAP-107.md).
 - Parameter (`OfParameter`): a name only, a symbol standing for a schema (since 0.17.0); terms, applications and

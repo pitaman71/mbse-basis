@@ -32,7 +32,7 @@ that reinforce [FEA-019: equivalent implementations](../features/README.md#FEA-0
   a constraint, the open-world default ([PRI-020: no constraint, any configuration](../PRINCIPLES.md#PRI-020)) applied to schemas (checked as [CAP-029: three-valued constraint checking](CAP-029.md) says). *Implements* [FEA-020: refinable models](../features/README.md#FEA-020).
   - **Current**: met in mbse-schemas 0.10.0; its dependents to assess.
 - <a id="CAP-033"></a>**[CAP-033: undeclared properties preserved](CAP-033.md)** · proposed · Properties a schema does not declare are preserved when data is read,
-  and written back as read. *Implements*: none (see Open items). *Applies* [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002).
+  and written back as read. *Implements*: none (see Open items). *Applies* [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002).
   - **Current**: not met.
 - <a id="CAP-034"></a>**[CAP-034: schemas specialized by classifier intersection and union](CAP-034.md)** · proposed · A module declares subtypes of a
   schema it does not own by intersecting and uniting classifiers, as KerML and SysML v2 do, with qualified extension
@@ -144,6 +144,18 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 
 ### Expressions as data
 
+- <a id="CAP-339"></a>**CAP-339: input and output information is represented as layers in graph form** · proposed · A transform's input and output information is represented as layers in graph form, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "representing input and output information as layers in graph form". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
+- <a id="CAP-340"></a>**CAP-340: intermediate information is represented as layers in graph form** · proposed · The intermediate information of a transform is represented as layers in graph form, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "representing intermediate information as layers in graph form". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
+- <a id="CAP-341"></a>**CAP-341: operations on concurrent layer models run efficiently** · proposed · Operations on concurrent layer models run efficiently, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "efficient operations on concurrent layer models". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
+- <a id="CAP-342"></a>**CAP-342: any algorithm is refactored into pattern-transduction steps** · proposed · Any algorithm can be refactored into pattern-transduction steps, so that humans and agents stay in the
+  loop with pattern transduction. As the user put it: "refactoring any algorithm into pattern-transduction steps". *Implements* [FEA-059: transforms of models, applied step by step and certified](../features/README.md#FEA-059).
+  - **Current**: not met.
 - <a id="CAP-095"></a>**[CAP-095: Basic terms as data](CAP-095.md)** · proposed · Constraints are written as terms of Basic's core vocabulary, total and pure so that any is also a
   constraint, and are validated, stored, serialized and compared as any value of their schemas. *Implements* [FEA-024: expressions as data](../features/FEA-024.md).
   - **Current** (main, v0.5.4): met.
@@ -417,12 +429,12 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-107"></a>**[CAP-107: one visitor protocol reads and writes data](CAP-107.md)** · adopted · Code reads and
   writes a value of any schema through one protocol per kind, `Visitors.OfX`, its read-only view `Readers.OfX` and their
   shorthands, the visitor's mode deciding whether a write takes effect. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
-  *Applies* [PRI-004: one visitor protocol per kind](../PRINCIPLES.md#PRI-004).
+  *Applies* [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
   - **Current**: met in mbse-schemas 0.26.3.
 - <a id="CAP-332"></a>**CAP-332: a list given to a value of any schema is kept** · proposed · A value whose schema is any
   schema, given a host list through its builder, holds that list as a container, or is refused by name, and never holds
   nothing in its place, in mbse-schemas, in Python and TypeScript. It fixes what [CAP-107: one visitor protocol reads and writes data](CAP-107.md) and
-  [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002) ask of a builder. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
+  [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002) ask of a builder. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   - **Current**: met in mbse-schemas 0.46.0 (merged into its main as b6e2903: ANY-09 and both suites pass in both languages
     at 100% coverage).
 - <a id="CAP-333"></a>**CAP-333: any value built-in serialization writes, it reads** · proposed · The plain form's reader
@@ -599,7 +611,11 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   the singleton `"."`. The conformance corpora of mbse-schemas, mbse-rest, mbse-expressions and mbse-programs, the only
   data written in the forms it replaces, are regenerated. *Implements* [FEA-033: model parameters](../features/FEA-033.md). *Relates to*
   [CAP-311: references stabilized](#CAP-311), [CAP-312: a parameter reference in place of anything with a schema](#CAP-312), [the parametrics proposal](../../proposals/PARAMETRICS.md#the-wire-form).
-  - **Current**: The capability is not met.
+  - **Current**: met in mbse-schemas 0.26.30 (PR #46, checked in its main at a61ac76, 0.47.0): no file but Markdown in
+    mbse-schemas, mbse-rest, mbse-expressions or mbse-programs holds `$ref`; a link's property is `reference`; and each
+    repository's corpora are regenerated in the one form, mbse-programs' by
+    [CAP-330: mbse-programs' corpora in the one written form for references](#CAP-330). The `"ref"` keys left in
+    mbse-expressions' regular-expression corpora are backreference terms, not links.
 - <a id="CAP-330"></a>**CAP-330: mbse-programs' corpora in the one written form for references** · proposed ·
   mbse-programs' conformance corpora write each reference in the one form that
   [CAP-316: one written form for references](CAP-316.md) gives, so that every repository's corpora read alike. *Implements* [FEA-033: model parameters](../features/FEA-033.md).
@@ -668,6 +684,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     100% coverage).
 ### Deterministic object identity
 
+- <a id="CAP-338"></a>**CAP-338: a change clears a relation's entries** · proposed · mbse-schemas' `Changes` gains a
+  change that clears every entry of an object's adjacency in one action, beside `Changes.OfEntry.Insert` and
+  `Changes.OfEntry.Remove`, so that a journal speaks the relations' whole vocabulary of changes, in Python and
+  TypeScript. As the user put it: "The vocabulary of changes for relations is simply `insert` `clear` `remove`."
+  *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md). *Relates to*
+  [CAP-321: changes gathered as schema data](#CAP-321), [CAP-272: surgical mutations of a property's value](#CAP-272).
+  - **Current**: not met.
 - <a id="CAP-328"></a>**[CAP-328: changes recorded by the visitors as clauses write them](CAP-328.md)** · proposed · The
   mutation expression interpreter gives each clause visitors that record what the clause writes and reads, each write
   recorded as a change in the journal language when it is made and passed to the cache that the interpreter
@@ -872,40 +895,10 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   recorded in the order in which they happen, as the user marks it: "the changes record in the order they happen".
   *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-140: entries removed through a spec](CAP-140.md).
   - **Current**: [NEVER]. mbse-schemas records a clear and the inserts after it as the changes they make.
-- <a id="CAP-318"></a>**CAP-318: support for decoupled code** · proposed · Code outside a store's mutation
-  expressions works with the frames the store gives back, which survive their transaction, with no guarantee that
-  their data is fresh. As the user decided: "Coupled code "Transducers" - occurs inside of mutation expressions and can
-  be re-executed whenever frame changes arrive." "Decoupled code - occurs outside of mutation expressions using data
-  provided by a store in a frame that survives beyond the transaction, with no particular guarantee about the
-  "freshness" of that data." "Frames will need to be able to carry symbol bindings, property assignments (relative to
-  a symbol binding), and relation entries (relative to at least one symbol binding and object references not
-  otherwise bound to a symbol)." Frames take this form: "I prefer the CAP-318 form for frames." What a frame holds,
-  as the user put it (2026-11-26): "The core concept of a `Frame` is an image of state that is consumed or produced by
-  intepretation of mutation+query terms. In the course of interpreting a path through a mutation+query expression, the
-  Frame should capture precisely the information explicitly refefernced by the current term and ancestors of it. That
-  is: symbol bindings, properties, and relation entries to which some clause directly refers. The schema is not
-  consulted in order build some kind of "closure" of properties and relation entries/adjacencies to be included in the
-  Frame. Only those touched by reference." A frame's state is written in the journal language, as the user decided
-  (2026-11-26): frames contain journals, which contain changes ("at some point it seems like we diverged from the
-  original design where frames contained journals which contained changes. `assigns` is unnecessary"), and "the symbol
-  bindings belong in the journal language too". A frame is its journal, a `Changes.Transaction` whose symbols are the
-  frame's bindings and whose changes are the state its path's clauses reference, each property set and each relation
-  entry inserted, read or written; with its place in the stream, its scope and remainder, and its errors. No `binds`,
-  `assigns` or `entries` of its own; a symbol bound to a counted object, which has no reference, is left out of the
-  journal and annotated (an agent's choice, for review). Frames are not the record of what commits ("if we aren't
-  going down the Frames-only path already, let's not start. Maybe later"): a transaction's writes accumulate in its
-  layer's own transaction and commit from there, and a cache layer's copy follows what is committed. A frame a term
-  drops whose path changed anything is marked `terminal`: "Frame drops are somewhat inevitable as they are built in to
-  the mutation expression language. It is the job of the interpreter to make sure these frames follow a 'terminal
-  path' that leads to commit. You may add a property to the Frame that marks it as 'terminal' - so downstream
-  interpreters pass it down without interpreting it. Second-order interpreters (such as for remote delegation) can
-  handle terminal bypass more efficiently." A terminal frame guarantees only that its path reaches the layer that
-  commits, whose transaction holds its writes; its journal is not what commits ("The latter for now"). This revises
-  [CAP-131: frames witness values and entries](CAP-131.md), whose witnessed values and entries name every object by
-  its object reference, not by symbol. Coupled code, a mutation kind of its own
-  ([the transaction-object proposal](https://github.com/pitaman71/mbse-schemas/blob/main/docs/proposals/transaction-object/README.md#decided),
-  Decided), is not part of it; `store.transduce` subsumes that kind, as the user decided
-  ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)). *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
+- <a id="CAP-318"></a>**[CAP-318: support for decoupled code](CAP-318.md)** · proposed · Code outside a store's
+  mutation expressions works with the frames the store gives back, which survive their transaction with no guarantee
+  that their data is fresh; a frame is its journal, and holds only the state that its path references.
+  *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
   [CAP-138: mutation expressions over frame streams](CAP-138.md),
   [CAP-315: every read within a transaction or through a follow](CAP-315.md).
   - **Current**: not met.
@@ -1100,7 +1093,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-026"></a>**[CAP-026: Python, TypeScript and C and C++ read as written](CAP-026.md)** · adopted · Source code transpilers read
   Python, TypeScript and C and C++ source as written, semantically incorrect code included, through a pinned parser
   (tree-sitter, a practical choice at the time) whose gaps are corrected on the tree. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008).
-  *Applies* [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002).
+  *Applies* [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002).
   - **Current** (main, v0.3.28): met.
 - <a id="CAP-062"></a>**[CAP-062: Verilog and SystemVerilog read as written](CAP-062.md)** · proposed · Verilog and SystemVerilog source is read as written, semantically incorrect code included,
   through slang. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008).

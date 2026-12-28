@@ -60,7 +60,7 @@ The user's decisions:
   (Superseded by "a journal is data", below: a journal is built without a store.)
 - **A counted object is immutable**: "Any change to a counted object, which is immutable, results in copy-on-write". It
   is written by value where it is linked, so that nothing is refused or dropped
-  ([PRI-002: preserve, don't lose](../docs/PRINCIPLES.md#PRI-002)).
+  ([PRI-002: any schemas preserve source data, don't lose it](../docs/PRINCIPLES.md#PRI-002)).
 
 The user's decisions (2026-11-17):
 
@@ -114,18 +114,22 @@ transaction within a database transaction, so that the database orders them.
 
 ## The journal language
 
-A journal is a sequence of journal transactions, one per transaction committed. A journal transaction is its symbols,
-then its mutations, in order:
+A journal is a sequence of journal transactions, one per transaction committed. Journals carry changes: "Any journal
+can contain any change that is legal for the target property or relation." A journal transaction is its symbols, then
+its mutations, in order:
 
 - **A. An object exists.** Each symbol is bound, before anything uses it, either to an object that exists, by its
   reference, or to a new object of a schema. Nothing is matched: a journal transaction says which. A new owned object
   takes its identity from its ownership entry, added by the same journal transaction's mutations. A counted object,
   immutable, is not bound: it is defined by value where it is linked, and a change to one is a new one, copied on write.
-- **B. A relation entry is added or removed.** An entry of a relation, its links each a symbol, and its properties, such
+- **B. A relation entry is inserted or removed.** "The vocabulary of changes for relations is simply `insert` `clear`
+  `remove`"; a change that clears an object's adjacency in one action is
+  [CAP-338: a change clears a relation's entries](../docs/capabilities/README.md#CAP-338), not yet built. An entry of a relation, its links each a symbol, and its properties, such
   as an ownership entry's `name`. Removing an object's ownership entry deletes the object, as mbse-schemas does, and in
   cascade every relation entry linking it and what it owns. A journal transaction never names an object it deletes: it
   removes the ownership entry by its owner's key for it, and what goes with it follows, in every store that applies it.
-- **C. A property is mutated.** On a symbol, a property and its mutation verbs, mbse-schemas' own: `set` and `clear`
+- **C. A property is mutated.** "The vocabulary of changes for properties is determined by the property's schema and
+  whatever mutation verbs are natural for that schema kind." On a symbol, a property and its mutation verbs, mbse-schemas' own: `set` and `clear`
   on any value, and, nested, the verbs of the value's schema kind on a part of it, a container's items or a union's
   branch.
 

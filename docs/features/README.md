@@ -213,7 +213,7 @@ the work tracker's seed data uses it as an example ID.
 - **[FEA-021: every generation ambiguity a parameter](FEA-021.md) counts parameters, not coverage of ambiguities.** It
   needs a measure, such as the decisions fixed for every schema that should be parameters ([CAP-027: Python3 source
   generated from schemas](../capabilities/CAP-027.md#bridges) lists them).
-- **[QUA-002: open-world models](../QUALITIES.md#QUA-002) is not met in shape.** mbse-schemas' decoding refuses an undeclared key, where [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002) preserves it; [CAP-033: undeclared properties preserved](../capabilities/CAP-033.md#design)
+- **[QUA-002: open-world models](../QUALITIES.md#QUA-002) is not met in shape.** mbse-schemas' decoding refuses an undeclared key, where [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002) preserves it; [CAP-033: undeclared properties preserved](../capabilities/CAP-033.md#design)
   proposes preserving (Undeclared properties, policy 3) but keeps closed as the default, which
   [QUA-002: open-world models](../QUALITIES.md#QUA-002)'s "by default" contradicts. Name resolution staying closed ([FEA-020: refinable models](FEA-020.md#decided-by-an-agent-for-review)) is consistent with
   [QUA-002: open-world models](../QUALITIES.md#QUA-002): names resolve or are refused, while data is kept.
