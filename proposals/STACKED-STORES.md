@@ -58,9 +58,11 @@ The user's decisions (2026-11-16), on the stack as CAP-283 to CAP-285 and CAP-30
 each transaction itself, loading each object it reads by a request of its own, and sending what it changed below:
 
 - **One Store interface**: "we also invented a second store interface when a single interface was required by the
-  design". `Stores.Below` is withdrawn with [CAP-306: a public store-below interface](../docs/capabilities/README.md#CAP-306).
+  design", and "I don't really understand why `document` is necessary as a separate method." `Stores.Below` and its
+  `document` are withdrawn with [CAP-306: a public store-below interface](../docs/capabilities/README.md#CAP-306).
 - **Atomicity is the database's**: the interface as built "breaks persistence-enforced atomicity", a transaction's
-  reads being made apart from its writes, and one transaction above being many requests below.
+  reads being made apart from its writes, and "a single transaction coming into the upper store [...] farmed out as
+  many transactions to the next lower store in the stack."
 - **Streaming, not calls**: it was added "in a synchronous style that is inferior to its existing streaming
   counterpart", the mutation-transaction stream ([CAP-138: mutation expressions over frame streams](../docs/capabilities/README.md#CAP-138)).
 - **The design**, in the user's words:
@@ -106,13 +108,13 @@ each transaction itself, loading each object it reads by a request of its own, a
   below reporting each transaction it commits, as `Changes.observe` and mbse-journals' `follow` do; they apply to the
   objects present alone, as [CAP-285: writes through, others' writes in](../docs/capabilities/README.md#CAP-285)'s second decision has it.
 - **An install keeps a method of its own, where that is simpler**: "I do not object to the separate `Store.install`
-  method, if preserving it avoids noticably increased net complexity."
+  method, if preserving it avoids noticeably increased net complexity."
 
 Later, as the user decided:
 
 - **Each layer has its own transaction interpreter**: "each layer of the stack gets its own transaction interpreter
   (not executor) instance. This instance is of a class that is internally coupled with the stack layer on which it
-  operators. It does not need to use the `Store` interface to access its own stack layer. It is acceptable for there to
+  operates. It does not need to use the `Store` interface to access its own stack layer. It is acceptable for there to
   be a base class, perhaps one that encapsulates consistent interpretation. But then it must provide hooks that the
   various kinds of stores can expose to the interpreter."
 - **A follow is coupled with its layer**: "A follower reads what the follow delivers, and Follower subscriptions are
@@ -296,7 +298,7 @@ merging them, these choices the documents had left open:
 - **A cache layer's own writes go through at once**, each write's effect executed below; an object written
   without its owner is refused, an owner settled at commit being unable to go through.
 - **A frame assigns every property the expression names**, not only those named by the terms it passed through.
-  (Superseded, 2026-11-26: a frame captures "precisely the information explicitly refefernced by the current term and
+  (Superseded, 2026-11-26: a frame captures "precisely the information explicitly referenced by the current term and
   ancestors of it", the relation entries a clause refers to among it
   ([CAP-318: support for decoupled code](../docs/capabilities/README.md#CAP-318)).)
 - **The order at commit is the same in both languages**: the cache layer settles its owners and checks its unique

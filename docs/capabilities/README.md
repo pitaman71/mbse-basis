@@ -871,7 +871,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   otherwise bound to a symbol)." Frames take this form: "I prefer the CAP-318 form for frames." What a frame holds,
   as the user put it (2026-11-26): "The core concept of a `Frame` is an image of state that is consumed or produced by
   intepretation of mutation+query terms. In the course of interpreting a path through a mutation+query expression, the
-  Frame should capture precisely the information explicitly refefernced by the current term and ancestors of it. That
+  Frame should capture precisely the information explicitly referenced by the current term and ancestors of it. That
   is: symbol bindings, properties, and relation entries to which some clause directly refers. The schema is not
   consulted in order build some kind of "closure" of properties and relation entries/adjacencies to be included in the
   Frame. Only those touched by reference." A frame's state is written in the journal language, as the user decided
