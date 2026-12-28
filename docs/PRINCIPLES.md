@@ -45,7 +45,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
 - <a id="PRI-004"></a>**PRI-004: visitor protocols are the preferred way to access schema-governed data** · adopted · For kind X: `Visitors.OfX` is the protocol through which schema-opaque code
   ([VOC-042: schema-opaque code](VOCABULARY.md#VOC-042)) reads and writes a value of X. As the user decided: "Schema-aware code needs
   not use the Visitor protocol. Schema-opaque code should use Visitors protocol." Code is schema-opaque by default
-  ([PRI-047: code written schema-opaque](#PRI-047)). `Proxies.OfX` defines `Spec`, `Builder` and `Data`, and both data instances
+  ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](#PRI-047)). `Proxies.OfX` defines `Spec`, `Builder` and `Data`, and both data instances
   and builders implement `Visitors.OfX`. Algorithms receive a visitor and pull through it; a value never writes itself
   into a visitor. Whether a write takes effect is the visitor's mode: data instances visit read-only, a write in
   read-only mode raises, and a read-only static view of the protocol types the code that must not write. Visitors pass
@@ -326,7 +326,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   [QUA-002: open-world models](QUALITIES.md#QUA-002), [QUA-006: the same in every language](QUALITIES.md#QUA-006). *Relates to* [PRI-002: any schemas preserve source data, don't lose it](#PRI-002),
   [PRI-007: three-valued checking on request](#PRI-007). *Applied in*: [CAP-295: simplification of single-dialect expressions with literal leaves](capabilities/CAP-295.md) to
   [CAP-302: simplification of expressions with statements](capabilities/README.md#CAP-302).
-- <a id="PRI-047"></a>**PRI-047: code written schema-opaque** · adopted · As the user decided: "code should be written
+- <a id="PRI-047"></a>**PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost** · adopted · As the user decided: "code should be written
   at a schema-opaque level unless doing so exacts a performance or complexity cost that is unresolvable with modest
   additional effort." Schema-opaque code ([VOC-042: schema-opaque code](VOCABULARY.md#VOC-042)) reads and writes data of any schema
   through the visitor protocol ([PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004)); schema-aware code

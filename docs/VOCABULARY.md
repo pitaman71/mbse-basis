@@ -168,11 +168,11 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   of the data it reads or writes, and names its properties, adjacencies and kinds, as a generated proxy or a bespoke
   class does. It need not use the visitor protocol
   ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)), and is written only where schema-opaque code would cost too
-  much ([PRI-047: code written schema-opaque](PRINCIPLES.md#PRI-047)).
+  much ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](PRINCIPLES.md#PRI-047)).
 - <a id="VOC-042"></a>**VOC-042: schema-opaque code** · adopted · **Schema-opaque code**: code that reads or writes
   data of any schema without knowing it, through the visitor protocol
   ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)), as serialization, comparison and validation do. Code is
-  written schema-opaque by default ([PRI-047: code written schema-opaque](PRINCIPLES.md#PRI-047)).
+  written schema-opaque by default ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](PRINCIPLES.md#PRI-047)).
 ## Modeling constructs
 
 Links are relative to a polyrepo checkout, each repository beside mbse-basis, and read its `main` unless marked.
