@@ -163,12 +163,12 @@ simplification leaves it in the residual.
 A reference is written in the plain form as any value object is. Where the schema that the reader expects at a node
 already says that the node holds a reference, the reference is written bare. Where the reader could take the node for a
 value of the expected schema, the reference carries a reference to its schema, as the user's wire rule requires. The
-plain form uses one written form for references, in place of the forms it uses today (`{"reference": ...}` in effects,
-`{"ref": ...}` in documents' specs, and `$ref` in the nested expression form). The written form keeps a reference to a
+plain form uses one written form for references, in place of the forms it replaced (`{"ref": ...}` in documents' specs
+and `$ref` in the nested expression form); a link's property is `reference`. The written form keeps a reference to a
 schema object, which is reached from the singleton `"."`, apart from a reference to data, because the two resolve
 differently: a reference to a schema object through the store's schemas, and a reference to data through its objects.
 Changing the written form changes the conformance corpora of mbse-schemas, mbse-rest, mbse-expressions and
-mbse-programs, the only data written in the forms it replaces, which are regenerated
+mbse-programs, the only data written in the forms it replaced, which are regenerated
 ([CAP-316: one written form for references](../docs/capabilities/CAP-316.md)).
 
 ## Capabilities

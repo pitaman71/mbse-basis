@@ -584,7 +584,11 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   the singleton `"."`. The conformance corpora of mbse-schemas, mbse-rest, mbse-expressions and mbse-programs, the only
   data written in the forms it replaces, are regenerated. *Implements* [FEA-033: model parameters](../features/FEA-033.md). *Relates to*
   [CAP-311: references stabilized](#CAP-311), [CAP-312: a parameter reference in place of anything with a schema](#CAP-312), [the parametrics proposal](../../proposals/PARAMETRICS.md#the-wire-form).
-  - **Current**: The capability is not met.
+  - **Current**: met in mbse-schemas 0.26.30 (PR #46, checked in its main at a61ac76, 0.47.0): no file but Markdown in
+    mbse-schemas, mbse-rest, mbse-expressions or mbse-programs holds `$ref`; a link's property is `reference`; and each
+    repository's corpora are regenerated in the one form, mbse-programs' by
+    [CAP-330: mbse-programs' corpora in the one written form for references](#CAP-330). The `"ref"` keys left in
+    mbse-expressions' regular-expression corpora are backreference terms, not links.
 - <a id="CAP-330"></a>**CAP-330: mbse-programs' corpora in the one written form for references** · proposed ·
   mbse-programs' conformance corpora write each reference in the one form that
   [CAP-316: one written form for references](CAP-316.md) gives, so that every repository's corpora read alike. *Implements* [FEA-033: model parameters](../features/FEA-033.md).
