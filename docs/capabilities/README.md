@@ -431,6 +431,12 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   shorthands, the visitor's mode deciding whether a write takes effect. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   *Applies* [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
   - **Current**: met in mbse-schemas 0.26.3.
+- <a id="CAP-346"></a>**CAP-346: a visitor skips an access that its mode does not permit** · proposed · A visitor of
+  mbse-schemas silently skips a read or a write that its mode does not permit, a write in read-only mode among them,
+  in place of raising, as [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004) has it, in Python and TypeScript.
+  *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
+  *Relates to* [CAP-107: one visitor protocol reads and writes data](CAP-107.md).
+  - **Current**: not met. mbse-schemas' visitors raise on a write in read-only mode.
 - <a id="CAP-332"></a>**CAP-332: a list given to a value of any schema is kept** · proposed · A value whose schema is any
   schema, given a host list through its builder, holds that list as a container, or is refused by name, and never holds
   nothing in its place, in mbse-schemas, in Python and TypeScript. It fixes what [CAP-107: one visitor protocol reads and writes data](CAP-107.md) and
@@ -480,6 +486,12 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   *Implements* [FEA-035: clean modeling separation between value objects and reference objects](../features/FEA-035.md).
   - **Current**: met in mbse-schemas 0.26.3; value and reference objects checked in the code at 0.26.4 (`.ref()`,
     `Proxies.owner_of`, validation's refusals).
+- <a id="CAP-347"></a>**CAP-347: an edit through its owner replaces a value object** · proposed · An edit to a value
+  object through its owner's builder replaces the value that the owner holds, as a change to a container property does,
+  and mbse-schemas no longer merges the edit into the object held, in Python and TypeScript.
+  *Implements* [FEA-035: clean modeling separation between value objects and reference objects](../features/FEA-035.md). *Relates to* [CAP-108: relations as scalable containers](CAP-108.md).
+  - **Current**: not met. mbse-schemas builds an edit on a copy and merges it into the object held (`_merge` in
+    `Proxies`); the cases EMB-02 and CNT-03 assert that the object is reused.
 - <a id="CAP-205"></a>**[CAP-205: anonymous adjacencies, a link filled without storage on the object](CAP-205.md)** ·
   proposed · An object schema may declare an adjacency without naming it: the object may fill that link of the
   relation, checked by validation, with no member and nothing held on the object. *Implements*
