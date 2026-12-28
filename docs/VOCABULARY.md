@@ -110,7 +110,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
 [mbse-schemas](#mbse-schemas), below.
 
 - <a id="VOC-035"></a>**VOC-035: visitor** · adopted · **Visitor**: the protocol through which code reads and writes a
-  value of one kind, `Visitors.OfX` for kind X ([PRI-004: one visitor protocol per kind](PRINCIPLES.md#PRI-004),
+  value of one kind, `Visitors.OfX` for kind X ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004),
   [FEA-025: serialization behavior conventions in schema](features/FEA-025.md)). As the user decided: "Visitor is a
   protocol pure and simple. Proxy implements that protocol using dynamic classes. Codegen implements the protocol as
   generated `Builder` claseses." A proxy is mbse-schemas' implementation (under [mbse-schemas](#mbse-schemas), below),
@@ -122,7 +122,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   ([FEA-022: code generation](features/README.md#FEA-022)). As the user decided, "Codegen implements the protocol as
   generated `Builder` claseses." [PRI-019: fluent builder syntax](PRINCIPLES.md#PRI-019) names the syntax in which code
   writes a model through the protocol, whether it writes through a generated `Builder` or through a proxy, whose
-  dynamic classes include a `Builder` of their own ([PRI-004: one visitor protocol per kind](PRINCIPLES.md#PRI-004)).
+  dynamic classes include a `Builder` of their own ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)).
 - <a id="VOC-037"></a>**VOC-037: symbol binding** · adopted · **Symbol binding**: what a frame holds for each of its
   symbols, the object, or the parameter, that the symbol stands for in that result of a transaction
   ([FEA-027: mutations as queries](features/FEA-027.md),
@@ -340,7 +340,7 @@ that define it.
   dynamic classes, so that a program uses a schema without generated code. A proxy's data instances visit read-only,
   and its builders are writable.
   [FEA-025: serialization behavior conventions in schema](features/FEA-025.md);
-  [PRI-004: one visitor protocol per kind](PRINCIPLES.md#PRI-004),
+  [PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004),
   [PRI-010: proxies and generated code read alike](PRINCIPLES.md#PRI-010),
   [CAP-107: one visitor protocol reads and writes data](capabilities/CAP-107.md).
 - Parameter (`OfParameter`): a name only, a symbol standing for a schema (since 0.17.0); terms, applications and

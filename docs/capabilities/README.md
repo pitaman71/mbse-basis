@@ -32,7 +32,7 @@ that reinforce [FEA-019: equivalent implementations](../features/README.md#FEA-0
   a constraint, the open-world default ([PRI-020: no constraint, any configuration](../PRINCIPLES.md#PRI-020)) applied to schemas (checked as [CAP-029: three-valued constraint checking](CAP-029.md) says). *Implements* [FEA-020: refinable models](../features/README.md#FEA-020).
   - **Current**: met in mbse-schemas 0.10.0; its dependents to assess.
 - <a id="CAP-033"></a>**[CAP-033: undeclared properties preserved](CAP-033.md)** · proposed · Properties a schema does not declare are preserved when data is read,
-  and written back as read. *Implements*: none (see Open items). *Applies* [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002).
+  and written back as read. *Implements*: none (see Open items). *Applies* [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002).
   - **Current**: not met.
 - <a id="CAP-034"></a>**[CAP-034: schemas specialized by classifier intersection and union](CAP-034.md)** · proposed · A module declares subtypes of a
   schema it does not own by intersecting and uniting classifiers, as KerML and SysML v2 do, with qualified extension
@@ -417,12 +417,12 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-107"></a>**[CAP-107: one visitor protocol reads and writes data](CAP-107.md)** · adopted · Code reads and
   writes a value of any schema through one protocol per kind, `Visitors.OfX`, its read-only view `Readers.OfX` and their
   shorthands, the visitor's mode deciding whether a write takes effect. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
-  *Applies* [PRI-004: one visitor protocol per kind](../PRINCIPLES.md#PRI-004).
+  *Applies* [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
   - **Current**: met in mbse-schemas 0.26.3.
 - <a id="CAP-332"></a>**CAP-332: a list given to a value of any schema is kept** · proposed · A value whose schema is any
   schema, given a host list through its builder, holds that list as a container, or is refused by name, and never holds
   nothing in its place, in mbse-schemas, in Python and TypeScript. It fixes what [CAP-107: one visitor protocol reads and writes data](CAP-107.md) and
-  [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002) ask of a builder. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
+  [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002) ask of a builder. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   - **Current**: met in mbse-schemas 0.46.0 (merged into its main as b6e2903: ANY-09 and both suites pass in both languages
     at 100% coverage).
 - <a id="CAP-333"></a>**CAP-333: any value built-in serialization writes, it reads** · proposed · The plain form's reader
@@ -1089,7 +1089,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-026"></a>**[CAP-026: Python, TypeScript and C and C++ read as written](CAP-026.md)** · adopted · Source code transpilers read
   Python, TypeScript and C and C++ source as written, semantically incorrect code included, through a pinned parser
   (tree-sitter, a practical choice at the time) whose gaps are corrected on the tree. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008).
-  *Applies* [PRI-002: preserve, don't lose](../PRINCIPLES.md#PRI-002).
+  *Applies* [PRI-002: any schemas preserve source data, don't lose it](../PRINCIPLES.md#PRI-002).
   - **Current** (main, v0.3.28): met.
 - <a id="CAP-062"></a>**[CAP-062: Verilog and SystemVerilog read as written](CAP-062.md)** · proposed · Verilog and SystemVerilog source is read as written, semantically incorrect code included,
   through slang. *Implements* [FEA-008: expressive program models](../features/README.md#FEA-008).

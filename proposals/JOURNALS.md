@@ -60,7 +60,7 @@ The user's decisions:
   (Superseded by "a journal is data", below: a journal is built without a store.)
 - **A counted object is immutable**: "Any change to a counted object, which is immutable, results in copy-on-write". It
   is written by value where it is linked, so that nothing is refused or dropped
-  ([PRI-002: preserve, don't lose](../docs/PRINCIPLES.md#PRI-002)).
+  ([PRI-002: any schemas preserve source data, don't lose it](../docs/PRINCIPLES.md#PRI-002)).
 
 The user's decisions (2026-11-17):
 
