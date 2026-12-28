@@ -490,9 +490,11 @@ def main(root: Path, argv: list[str]) -> int:
     global ROOT, CONFIG, PYPROJECT
     ROOT, CONFIG, PYPROJECT = root, root / "siblings.json", root / "python3" / "pyproject.toml"
     command = argv[0] if argv else "check"
-    if command == "check":
+    if any(arg in ("-h", "--help") for arg in argv):  # asked for the usage: nothing runs
+        raise SystemExit(__doc__)
+    if command == "check" and set(argv[1:]) <= {"--strict"}:
         return check("--strict" in argv[1:])
-    if command in ("clone", "pin", "push"):
+    if command in ("clone", "pin", "push") and len(argv) == 1:  # they take no argument: any other is refused
         return {"clone": clone, "pin": pin, "push": push}[command]()
     if command in ("workspace", "remove", "land") and len(argv) > 1 and not argv[1].startswith("--"):
         directory = Path(argv[1]).resolve()

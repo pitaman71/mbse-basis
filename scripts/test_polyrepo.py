@@ -412,6 +412,19 @@ class Workspaces(unittest.TestCase):
             polyrepo.version_of(web)
         self.assertIn("web: its packages must each have the version, alike; they have [None]", str(raised.exception))
 
+    def test_help_and_unknown_arguments_run_nothing(self) -> None:
+        """`--help`, `-h`, or an argument a command does not take, gives the usage and runs nothing: `pin --help` pins
+        nothing."""
+        upper = self.repos / "upper"
+        before = (upper / "siblings.json").read_text()
+        for argv in (["pin", "--help"], ["pin", "-h"], ["pin", "now"], ["push", "--force"], ["clone", "--help"],
+                     ["check", "--bogus"], ["--help"], ["workspace", str(self.root / "w"), "--help"]):
+            with self.assertRaises(SystemExit) as raised:
+                polyrepo.main(upper, argv)
+            self.assertEqual(raised.exception.code, polyrepo.__doc__, argv)
+        self.assertEqual((upper / "siblings.json").read_text(), before)
+        self.assertFalse((self.root / "w").exists())
+
     def test_pin_rewrites_only_requirements(self) -> None:
         """pin and check read and rewrite only the dependency arrays, and only the strings naming a sibling exactly."""
         upper = self.repos / "upper"
