@@ -8,26 +8,26 @@ repositories, components, source code and the rest. Principles sit outside the d
 what a release solves, a principle how every solution is shaped.
 
 Most principles shape the product: a user could notice one broken, in how the product behaves or how its API reads
-([PRI-004: one visitor protocol per kind](#PRI-004); [PRI-007: three-valued checking on request](#PRI-007)). Some shape the work instead, and only a
+([PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004); [PRI-007: three-valued checking on request](#PRI-007)). Some shape the work instead, and only a
 contributor could notice them broken ([PRI-016: guidance written once](#PRI-016)); these are conventions, which serve qualities an
 engineering persona values, such as [QUA-010: every repository works alike](QUALITIES.md#QUA-010) ([the basis](README.md#the-design-spec), Conventions). Each of [PRI-028: both implementations change together](#PRI-028) onward says which
 it governs.
 
 A principle is cited where it applies, with bridge language giving its gist, not its full statement. *Applied in*
-names where each already holds, so that those local texts can be replaced by bridged citations. [PRI-001: declaration order](#PRI-001) and [PRI-002: preserve, don't lose](#PRI-002) are the original draft; [PRI-003: everything is schema data](#PRI-003) to [PRI-019: fluent builder syntax](#PRI-019) were
+names where each already holds, so that those local texts can be replaced by bridged citations. [PRI-001: any canonical ordering prefers declaration order over execution order over storage order](#PRI-001) and [PRI-002: any schemas preserve source data, don't lose it](#PRI-002) are the original draft; [PRI-003: everything is schema data](#PRI-003) to [PRI-019: fluent builder syntax](#PRI-019) were
 promoted from decisions each repository made separately; [PRI-028: both implementations change together](#PRI-028) to [PRI-040: deliberate differences listed](#PRI-040) were
 promoted from the conventions each repository's `AGENTS.md` copied, and from capabilities of [FEA-019: equivalent implementations](features/README.md#FEA-019).
 
 ## Index
 
-- <a id="PRI-001"></a>**PRI-001: declaration order** · adopted · Declaration order over sorted order. *Serves* [QUA-001: AI and humans in the loop](QUALITIES.md#QUA-001).
+- <a id="PRI-001"></a>**PRI-001: any canonical ordering prefers declaration order over execution order over storage order** · adopted · Any canonical ordering prefers declaration order over execution order, and execution order over storage order; none sorts by name. *Serves* [QUA-001: AI and humans in the loop](QUALITIES.md#QUA-001).
   *Applied in*: a schema's properties, adjacencies, branches, parts and parameters in declared order, in builders and
   in the plain schemas of schemas; a store's `names()` in registration order; a keyed list's items in insertion order;
   reachability and symbols in first-reference order (mbse-schemas `Reachable`, `Plain`); a transform session's
   candidates in the order it first saw them (mbse-patterns 0.9.1).
   *Exceptions*: a relation's entries are written sorted by the key it declares, where the key's values are ordered
   (mbse-schemas, PLN-16): an order by value, not by name.
-- <a id="PRI-002"></a>**PRI-002: preserve, don't lose** · adopted · Open world means preserving unstructured data: don't lose, preserve, validate and cleanse on
+- <a id="PRI-002"></a>**PRI-002: any schemas preserve source data, don't lose it** · adopted · Open world means preserving unstructured data: don't lose, preserve, validate and cleanse on
   request. What is read is kept, undeclared or not, and written back as read; validation reports what does not fit,
   as unknown where the model is silent; cleansing removes or repairs it only when the caller asks. Only where a step
   cannot preserve, such as a third-party parser that drops what it cannot read, or a translation with no form in the
@@ -42,20 +42,22 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   traces serialize, reflect and compare like any other data. *Serves* [QUA-001: AI and humans in the loop](QUALITIES.md#QUA-001), [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
   *Applied in*: the plain schemas of schemas (mbse-schemas); kinds (mbse-programs); traces (mbse-patterns 0.9.1).
   *Not yet applied*: mbse-expressions ([PRI-018: no model needs code to read or write](#PRI-018)).
-- <a id="PRI-004"></a>**PRI-004: one visitor protocol per kind** · adopted · For kind X: `Visitors.OfX` is the one protocol through which code reads and writes a value of
-  X, whether or not it knows the schema; `Proxies.OfX` defines `Spec`, `Builder` and `Data`, and both data instances
+- <a id="PRI-004"></a>**PRI-004: visitor protocols are the preferred way to access schema-governed data** · adopted · For kind X: `Visitors.OfX` is the protocol through which schema-opaque code
+  ([VOC-042: schema-opaque code](VOCABULARY.md#VOC-042)) reads and writes a value of X. As the user decided: "Schema-aware code needs
+  not use the Visitor protocol. Schema-opaque code should use Visitors protocol." Code is schema-opaque by default
+  ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](#PRI-047)). `Proxies.OfX` defines `Spec`, `Builder` and `Data`, and both data instances
   and builders implement `Visitors.OfX`. Algorithms receive a visitor and pull through it; a value never writes itself
   into a visitor. Whether a write takes effect is the visitor's mode: data instances visit read-only, a write in
   read-only mode raises, and a read-only static view of the protocol types the code that must not write. Visitors pass
   child visitors to callbacks rather than return them, and an object's or an entry's visitor names its methods `as_*`,
   a prefix no schema-defined name may take. Builders are fluent, one setter per property taking a `Spec`; `create`, `clone` and `update` finalize
   and never validate. Anything that has a builder has a `Spec`: either a callable that takes that builder and returns
-  it, or an instance of what the builder builds. *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005). *Relates to* [PRI-005: one entry point per kind](#PRI-005).
+  it, or an instance of what the builder builds. *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005). *Relates to* [PRI-005: entry point for each schema kind](#PRI-005).
   *Applied in*: mbse-schemas, as [CAP-107: one visitor protocol reads and writes data](capabilities/CAP-107.md) records it, which supersedes the reverse protocol (`accept(visitor)`, a
   value writing itself into serializers and recorders that implemented `Visitors`); built in mbse-schemas 0.11, where
   each schema builder is a `Visitors.OfObject` over its store's plain schema of schemas (`Schemas.OfX`, since 0.14),
   through which the members that an extending module adds reach it: the same policy one level up.
-- <a id="PRI-005"></a>**PRI-005: one entry point per kind** · proposed · One entry point per kind, named `OfX`: visitors, comparison, evaluation and validation dispatch
+- <a id="PRI-005"></a>**PRI-005: entry point for each schema kind** · proposed · One entry point for each schema kind, named `OfX`: visitors, comparison, evaluation and validation dispatch
   on a value's kind. *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
   *Applied in*: `Visitors.OfX`, `Comparison.OfX` (mbse-schemas); `Evaluators.OfAny` (mbse-expressions).
 - <a id="PRI-006"></a>**PRI-006: text is one more dialect** · proposed · Tools map trees to trees, never rewrite text; only parsers read text
@@ -65,8 +67,8 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
 - <a id="PRI-007"></a>**PRI-007: three-valued checking on request** · proposed · Checking is three-valued and on request: unknown is not false (treating it as false
   silently fails good records, and as true silently passes bad ones), an unset property reads as absent, validation runs only when asked, and partial evaluation gives a residual, not a value. *Serves* [QUA-002: open-world models](QUALITIES.md#QUA-002).
   *Applied in*: `Validators` (mbse-schemas; mbse-patterns 0.9.1); Kleene evaluation and residuals (mbse-expressions).
-- <a id="PRI-008"></a>**PRI-008: refuse, never silently lose** · superseded by [PRI-002: preserve, don't lose](#PRI-002) · Refuse, never silently lose. Refusal as a default conflicts with the open world;
-  it remains only as [PRI-002: preserve, don't lose](#PRI-002)'s fallback where a step cannot preserve.
+- <a id="PRI-008"></a>**PRI-008: refuse, never silently lose** · superseded by [PRI-002: any schemas preserve source data, don't lose it](#PRI-002) · Refuse, never silently lose. Refusal as a default conflicts with the open world;
+  it remains only as [PRI-002: any schemas preserve source data, don't lose it](#PRI-002)'s fallback where a step cannot preserve.
 - <a id="PRI-009"></a>**PRI-009: one error shape** · proposed · One `ValueError` subclass per layer, a one-line reason and a location (path,
   or position in code points), byte-identical across implementations. *Serves* [QUA-001: AI and humans in the loop](QUALITIES.md#QUA-001).
   *Applied in*: `DecodeError` (mbse-schemas); `ParseError`, `TranspileError` (mbse-programs).
@@ -135,11 +137,11 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   *Relates to* [PRI-014: every ambiguity a decision](#PRI-014), [PRI-018: no model needs code to read or write](#PRI-018).
 - <a id="PRI-018"></a>**PRI-018: no model needs code to read or write** · adopted · "No model should need bespoke schema-aware code to read or write. Use mbse-schemas built-in serialization support." All model data is governed by a schema,
   and all builder/visitor/reader/write functionality comes from either proxies in mbse-schemas or generated
-  dataclasses. No bespoke class implementations are allowed for models. [CAP-282: no model needs bespoke schema-aware code to read or write](capabilities/README.md#CAP-282) implements it. *Relates to* [PRI-003: everything is schema data](#PRI-003), [PRI-004: one visitor protocol per kind](#PRI-004), [PRI-010: proxies and generated code read alike](#PRI-010), [PRI-017: transforms, models, dialects, schemas](#PRI-017).
+  dataclasses. No bespoke class implementations are allowed for models. [CAP-282: no model needs bespoke schema-aware code to read or write](capabilities/README.md#CAP-282) implements it. *Relates to* [PRI-003: everything is schema data](#PRI-003), [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004), [PRI-010: proxies and generated code read alike](#PRI-010), [PRI-017: transforms, models, dialects, schemas](#PRI-017).
   *Not yet applied* in mbse-expressions ([CAP-098: dialects over one framework](capabilities/CAP-098.md#open-questions), Open questions).
 - <a id="PRI-019"></a>**PRI-019: fluent builder syntax** · adopted · "The preferred form of models as data is fluent builder syntax. Not wire format, pseudocode,
   or imagined shorthand." "Do not invent another DSL by wrapping builder syntax": helper functions that build a model
-  through the builders are such a DSL; models are written in the builders' fluent syntax itself. *Relates to* [PRI-004: one visitor protocol per kind](#PRI-004),
+  through the builders are such a DSL; models are written in the builders' fluent syntax itself. *Relates to* [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004),
   [PRI-018: no model needs code to read or write](#PRI-018).
 - <a id="PRI-020"></a>**[PRI-020: no constraint, any configuration](principles/PRI-020.md)** · adopted · An absence of constraints is interpreted as acceptance of any
   configuration of the model. Model interpretation assumes entropy and/or nondeterminism for any aspect not
@@ -151,7 +153,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   approval, and are logged as a capability of an internal feature. *Serves* [QUA-003: no second-order inventions](QUALITIES.md#QUA-003).
 - <a id="PRI-023"></a>**PRI-023: domain representations** · proposed · A domain representation carries three things at once: unvalidated data,
   usually in string form; a validation indicator for each possible validation error; and encoded properties (such as
-  epoch, zone, year, month, day, hour and minute). *Serves* [QUA-002: open-world models](QUALITIES.md#QUA-002). *Relates to* [PRI-002: preserve, don't lose](#PRI-002).
+  epoch, zone, year, month, day, hour and minute). *Serves* [QUA-002: open-world models](QUALITIES.md#QUA-002). *Relates to* [PRI-002: any schemas preserve source data, don't lose it](#PRI-002).
   *Applied in*: the literals of expression dialects, as released in mbse-expressions 0.8.0: a
   literal's `text`, `problems` and `value`, and each complete dialect's adding what its text encodes (Python3's
   prefix, quote, base and separators; C's and C++'s suffix too) ([CAP-233: literals of any value](capabilities/CAP-233.md#as-built-mbse-expressions)). Planned for text and
@@ -167,7 +169,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
 - <a id="PRI-025"></a>**PRI-025: never guess the schema** · adopted · "Never guess the schema": what a value is, is never inferred from
   the shape of its data. A reader tracks the expected schema as context while traversing wire data, and the wire
   names a value's schema wherever that context leaves it open. *Relates to* [PRI-026: serialization through the
-  visitor protocol](#PRI-026), [PRI-004: one visitor protocol per kind](#PRI-004).
+  visitor protocol](#PRI-026), [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004).
   *Applied in*: mbse-schemas 0.26.3, a value of an `OfAny` restricted to several schemas wrapped by its kind and
   schema, bare only where one of its schemas takes its plain form ([CAP-069: wire format shorthand (scalars)](capabilities/CAP-069.md)).
 - <a id="PRI-026"></a>**PRI-026: serialization through the visitor protocol** · adopted · "serialization is handled via visitor protocol", and
@@ -176,7 +178,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   Shorthands permit these wrappers to be skipped in cases where the correct behavior can be unambiguously and
   trivially inferred from context by a reader that already knows the expected schema. This makes the format more
   concise and resilient to errors from humans and agents in the loop." *Relates to* [PRI-025: never guess the schema](#PRI-025),
-  [PRI-004: one visitor protocol per kind](#PRI-004); its shorthands are [CAP-069: wire format shorthand
+  [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004); its shorthands are [CAP-069: wire format shorthand
   (scalars)](capabilities/CAP-069.md) and [CAP-070: wire format shorthand (containers)](capabilities/CAP-070.md).
 - <a id="PRI-027"></a>**PRI-027: developers can assume completely consistent behavior across bindings and generated source code** · proposed · Code
   written against one binding, or against generated source code, behaves the same against any other: the same
@@ -321,9 +323,16 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   semantics; what cannot be simplified stays in the residual, never refused. When a simplification counts as an
   evaluation is an acceptance criterion, which [CAP-295: simplification of single-dialect expressions with literal
   leaves](capabilities/CAP-295.md#decided) states. *Serves*
-  [QUA-002: open-world models](QUALITIES.md#QUA-002), [QUA-006: the same in every language](QUALITIES.md#QUA-006). *Relates to* [PRI-002: preserve, don't lose](#PRI-002),
+  [QUA-002: open-world models](QUALITIES.md#QUA-002), [QUA-006: the same in every language](QUALITIES.md#QUA-006). *Relates to* [PRI-002: any schemas preserve source data, don't lose it](#PRI-002),
   [PRI-007: three-valued checking on request](#PRI-007). *Applied in*: [CAP-295: simplification of single-dialect expressions with literal leaves](capabilities/CAP-295.md) to
   [CAP-302: simplification of expressions with statements](capabilities/README.md#CAP-302).
+- <a id="PRI-047"></a>**PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost** · adopted · As the user decided: "code should be written
+  at a schema-opaque level unless doing so exacts a performance or complexity cost that is unresolvable with modest
+  additional effort." Schema-opaque code ([VOC-042: schema-opaque code](VOCABULARY.md#VOC-042)) reads and writes data of any schema
+  through the visitor protocol ([PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004)); schema-aware code
+  ([VOC-041: schema-aware code](VOCABULARY.md#VOC-041)) is the exception, written where that cost would be paid. *Governs* the work.
+  *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005). *Relates to* [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004),
+  [PRI-018: no model needs code to read or write](#PRI-018).
 
 ## Open items
 
@@ -339,10 +348,10 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   [CAP-290: a service's store stacked, with no snapshot](capabilities/CAP-290.md), over a journal kept with no snapshot
   ([CAP-289: journals kept in DynamoDB](capabilities/README.md#CAP-289)); the corpora are open.
 - **[PRI-015: concrete references are programmatic](#PRI-015) and [PRI-017: transforms, models, dialects, schemas](#PRI-017) to [PRI-019: fluent builder syntax](#PRI-019): what they serve.** Which qualities each serves is still to state.
-- **[PRI-001: declaration order](#PRI-001)'s exception and a proposal against it.** Decide whether entries sorted by their relation's key are a
-  deliberate exception (an order by value, for byte-identity) or a debt against [PRI-001: declaration order](#PRI-001). [CAP-033: undeclared properties preserved](capabilities/CAP-033.md#open-questions)
-  also proposes writing preserved properties sorted by name, against [PRI-001: declaration order](#PRI-001).
-- **[PRI-004: one visitor protocol per kind](#PRI-004) beyond mbse-schemas.** mbse-expressions' writers and mbse-programs' `LANGUAGE.Builders.<Kind>()`
+- **[PRI-001: any canonical ordering prefers declaration order over execution order over storage order](#PRI-001)'s exception and a proposal against it.** Decide whether entries sorted by their relation's key are a
+  deliberate exception (an order by value, for byte-identity) or a debt against [PRI-001: any canonical ordering prefers declaration order over execution order over storage order](#PRI-001). [CAP-033: undeclared properties preserved](capabilities/CAP-033.md#open-questions)
+  also proposes writing preserved properties sorted by name, against [PRI-001: any canonical ordering prefers declaration order over execution order over storage order](#PRI-001).
+- **[PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004) beyond mbse-schemas.** mbse-expressions' writers and mbse-programs' `LANGUAGE.Builders.<Kind>()`
   do not follow it yet; each comes to, building its models through mbse-schemas' builders ([PRI-018: no model needs code to read or write](#PRI-018),
   [PRI-019: fluent builder syntax](#PRI-019)), as it migrates to mbse-schemas 0.11. Nor do mbse-patterns 0.9.1's predicate and transform builders,
   which mbse-patterns 0.10.0 removes; mbse-transforms builds transforms anew.
@@ -355,7 +364,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
 
 ## Earlier IDs
 
-P-001 to P-019 are [PRI-001: declaration order](#PRI-001) to [PRI-019: fluent builder syntax](#PRI-019), the same numbers. Their *Serves* moved from features to the qualities those
+P-001 to P-019 are [PRI-001: any canonical ordering prefers declaration order over execution order over storage order](#PRI-001) to [PRI-019: fluent builder syntax](#PRI-019), the same numbers. Their *Serves* moved from features to the qualities those
 features became (Features, Earlier IDs).
 
 ---
