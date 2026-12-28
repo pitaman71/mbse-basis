@@ -563,7 +563,22 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   *Implements* [FEA-033: model parameters](../features/FEA-033.md).
   - **Current**: not met.
 
-- <a id="CAP-163"></a>**[CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](CAP-163.md)** · proposed · Parameters are assigned, bound and applied in mbse-expressions, assigned and bound by patterns (mbse-schemas' `OfPattern` and mbse-expressions' `Patterns` dialect) and by statements in mbse-programs, and generated as each language's own construct. *Implements* [FEA-033: model parameters](../features/FEA-033.md). *Relates to* [CAP-113: parameters bound at their definitions](CAP-113.md), [CAP-114: parameter bindings are substituted and checked](CAP-114.md).
+- <a id="CAP-163"></a>**[CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](CAP-163.md)** · superseded by [CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](#CAP-338), [CAP-339: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](#CAP-339) and [CAP-340: a code generator writes each parameter as the target language's own construct](#CAP-340) · Parameters are assigned, bound, applied and generated in the repositories beyond mbse-schemas. *Implements* [FEA-033: model parameters](../features/FEA-033.md).
+  - **Current**: not met.
+- <a id="CAP-338"></a>**[CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](CAP-338.md)** · proposed · In mbse-expressions, an
+  expression declares parameters, assigns values to them and binds them to objects, and an application applies a
+  definition, and the simplifier and validation interpret its parameter assignments and parameter bindings by making a
+  sub-context. *Implements*
+  [FEA-033: model parameters](../features/FEA-033.md). *Replaces* [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](CAP-163.md), with CAP-339 and CAP-340.
+  - **Current**: not met.
+- <a id="CAP-339"></a>**[CAP-339: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](CAP-339.md)** · proposed · In
+  mbse-programs, a program's statements that assign values to a language's parameters or bind them are read as
+  parameter assignments and parameter bindings, and its definitions resolve a parameter reference. *Implements*
+  [FEA-033: model parameters](../features/FEA-033.md), [FEA-008: expressive program models](../features/FEA-008.md). *Replaces* [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](CAP-163.md), with CAP-338 and CAP-340.
+  - **Current**: not met.
+- <a id="CAP-340"></a>**[CAP-340: a code generator writes each parameter as the target language's own construct](CAP-340.md)** · proposed · A code generator writes a
+  parametric schema with its parameters kept, each as the target language's own construct. *Implements*
+  [FEA-033: model parameters](../features/FEA-033.md), [FEA-022: code generation](../features/README.md#FEA-022). *Replaces* [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](CAP-163.md), with CAP-338 and CAP-339.
   - **Current**: not met.
 - <a id="CAP-181"></a>**[CAP-181: parameters wherever literals may appear](CAP-181.md)** · superseded by [CAP-313: parameter references valid where their parameters are assigned or bound](#CAP-313) · Anywhere a
   literal may appear, a parameter may appear in its place. *Implements* [FEA-033: model parameters](../features/FEA-033.md). *Relates to*
