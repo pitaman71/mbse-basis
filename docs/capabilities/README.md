@@ -657,6 +657,13 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     100% coverage).
 ### Deterministic object identity
 
+- <a id="CAP-338"></a>**CAP-338: a change clears a relation's entries** · proposed · mbse-schemas' `Changes` gains a
+  change that clears every entry of an object's adjacency in one action, beside `Changes.OfEntry.Insert` and
+  `Changes.OfEntry.Remove`, so that a journal speaks the relations' whole vocabulary of changes, in Python and
+  TypeScript. As the user put it: "The vocabulary of changes for relations is simply `insert` `clear` `remove`."
+  *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md). *Relates to*
+  [CAP-321: changes gathered as schema data](#CAP-321), [CAP-272: surgical mutations of a property's value](#CAP-272).
+  - **Current**: not met.
 - <a id="CAP-328"></a>**[CAP-328: changes recorded by the visitors as clauses write them](CAP-328.md)** · proposed · The
   mutation expression interpreter gives each clause visitors that record what the clause writes and reads, each write
   recorded as a change in the journal language when it is made and passed to the cache that the interpreter
@@ -861,40 +868,10 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   recorded in the order in which they happen, as the user marks it: "the changes record in the order they happen".
   *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to* [CAP-140: entries removed through a spec](CAP-140.md).
   - **Current**: [NEVER]. mbse-schemas records a clear and the inserts after it as the changes they make.
-- <a id="CAP-318"></a>**CAP-318: support for decoupled code** · proposed · Code outside a store's mutation
-  expressions works with the frames the store gives back, which survive their transaction, with no guarantee that
-  their data is fresh. As the user decided: "Coupled code "Transducers" - occurs inside of mutation expressions and can
-  be re-executed whenever frame changes arrive." "Decoupled code - occurs outside of mutation expressions using data
-  provided by a store in a frame that survives beyond the transaction, with no particular guarantee about the
-  "freshness" of that data." "Frames will need to be able to carry symbol bindings, property assignments (relative to
-  a symbol binding), and relation entries (relative to at least one symbol binding and object references not
-  otherwise bound to a symbol)." Frames take this form: "I prefer the CAP-318 form for frames." What a frame holds,
-  as the user put it (2026-11-26): "The core concept of a `Frame` is an image of state that is consumed or produced by
-  intepretation of mutation+query terms. In the course of interpreting a path through a mutation+query expression, the
-  Frame should capture precisely the information explicitly referenced by the current term and ancestors of it. That
-  is: symbol bindings, properties, and relation entries to which some clause directly refers. The schema is not
-  consulted in order build some kind of "closure" of properties and relation entries/adjacencies to be included in the
-  Frame. Only those touched by reference." A frame's state is written in the journal language, as the user decided
-  (2026-11-26): frames contain journals, which contain changes ("at some point it seems like we diverged from the
-  original design where frames contained journals which contained changes. `assigns` is unnecessary"), and "the symbol
-  bindings belong in the journal language too". A frame is its journal, a `Changes.Transaction` whose symbols are the
-  frame's bindings and whose changes are the state its path's clauses reference, each property set and each relation
-  entry inserted, read or written; with its place in the stream, its scope and remainder, and its errors. No `binds`,
-  `assigns` or `entries` of its own; a symbol bound to a counted object, which has no reference, is left out of the
-  journal and annotated (an agent's choice, for review). Frames are not the record of what commits ("if we aren't
-  going down the Frames-only path already, let's not start. Maybe later"): a transaction's writes accumulate in its
-  layer's own transaction and commit from there, and a cache layer's copy follows what is committed. A frame a term
-  drops whose path changed anything is marked `terminal`: "Frame drops are somewhat inevitable as they are built in to
-  the mutation expression language. It is the job of the interpreter to make sure these frames follow a 'terminal
-  path' that leads to commit. You may add a property to the Frame that marks it as 'terminal' - so downstream
-  interpreters pass it down without interpreting it. Second-order interpreters (such as for remote delegation) can
-  handle terminal bypass more efficiently." A terminal frame guarantees only that its path reaches the layer that
-  commits, whose transaction holds its writes; its journal is not what commits ("The latter for now"). This revises
-  [CAP-131: frames witness values and entries](CAP-131.md), whose witnessed values and entries name every object by
-  its object reference, not by symbol. Coupled code, a mutation kind of its own
-  ([the transaction-object proposal](https://github.com/pitaman71/mbse-schemas/blob/main/docs/proposals/transaction-object/README.md#decided),
-  Decided), is not part of it; `store.transduce` subsumes that kind, as the user decided
-  ([the stacked stores proposal](../../proposals/STACKED-STORES.md#a-cache-layer-and-the-layer-below)). *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
+- <a id="CAP-318"></a>**[CAP-318: support for decoupled code](CAP-318.md)** · proposed · Code outside a store's
+  mutation expressions works with the frames the store gives back, which survive their transaction with no guarantee
+  that their data is fresh; a frame is its journal, and holds only the state that its path references.
+  *Implements* [FEA-027: mutations as queries](../features/FEA-027.md). *Relates to*
   [CAP-138: mutation expressions over frame streams](CAP-138.md),
   [CAP-315: every read within a transaction or through a follow](CAP-315.md).
   - **Current**: not met.
