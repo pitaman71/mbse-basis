@@ -152,7 +152,7 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   list of transactions as they were submitted, replayed by executing each again
   ([CAP-129: journals replayed by execution](capabilities/CAP-129.md)). In mbse-journals, a journal records the changes
   that the transactions made ([CAP-271: the journal language](capabilities/README.md#CAP-271)): as the user put it,
-  "journals store changes", and "journals store journal trransactions which store changes". The two records differ, as
+  "journals store changes", and "journals store journal transactions which store changes". The two records differ, as
   the user decided: "Mutation-transaction streams and change journals are not the same language - yet." A journal's
   elements are transactions, as the user decided: "Journals comprise transactions." *Never*: "journal entry".
 - <a id="VOC-040"></a>**VOC-040: parameter assignment** · adopted · **Parameter assignment**: what gives a parameter
