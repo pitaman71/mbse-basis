@@ -143,7 +143,7 @@ any parameter ([CAP-296: simplification over literals, variables and parameters]
 
 A code generator writes a parameter as the target language's own construct: a C++ template parameter, a C macro, a
 SystemVerilog `parameter`, or a Python generic. A parameter stays a parameter in generated code, and is not replaced by
-a value before generating ([CAP-340: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-340.md)).
+a value before generating ([CAP-345: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-345.md)).
 
 ## References as first-class values
 
@@ -201,7 +201,7 @@ Each capability is one increment of [FEA-033: model parameters](../docs/features
 5. The removal of `Parametrics.AssignsValue`, `Parametrics.BindsObject` and `Parametrics.extend` from mbse-schemas, a
    change to the Parametrics API, as the user decided (Decided, "A model holds its parameter assignments in a
    context"). The mbse-programs port, which it waited for, is released, and it is the first stage of
-   [CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-338.md#design).
+   [CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-343.md#design).
 6. [CAP-114: parameter bindings are substituted and checked](../docs/capabilities/CAP-114.md), superseded by CAP-313: substituting is what a traversal keeping a
    context does, and checking is validation.
 7. [CAP-296: simplification over literals, variables and parameters](../docs/capabilities/README.md#CAP-296) and
@@ -209,13 +209,13 @@ Each capability is one increment of [FEA-033: model parameters](../docs/features
    simplifier's rule for a parameter reference, and the scope's parameter assignments. These two need only CAP-311 and
    CAP-312, because the caller's scope assigns the parameters, so they may proceed beside steps 4 to 6.
 8. [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md), superseded by three capabilities, each with its own design:
-   [CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-338.md) in mbse-expressions, whose first stage is step 5,
-   [CAP-339: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](../docs/capabilities/CAP-339.md) in mbse-programs, and
-   [CAP-340: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-340.md) in the code generators.
+   [CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-343.md) in mbse-expressions, whose first stage is step 5,
+   [CAP-344: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](../docs/capabilities/CAP-344.md) in mbse-programs, and
+   [CAP-345: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-345.md) in the code generators.
 
 ## Open questions
 
 - **Shapes bound to parameters.** How is a parameter bound into a constraint on the shape of a relation's key, to give a
   tensor's shape ([CAP-313: parameter references valid where their parameters are assigned or bound](../docs/capabilities/CAP-313.md#open-questions))?
 - **Equal applications.** Are two applications that substitute alike, such as `Matrix(n, n)` and `Square(n)`, equal
-  ([CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-338.md#open-questions))?
+  ([CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-343.md#open-questions))?

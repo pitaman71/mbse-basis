@@ -65,10 +65,10 @@ changes cleanup](#ini-014--context--references--changes-cleanup), the contexts t
 - [CAP-114: parameter bindings are substituted and checked](../docs/capabilities/CAP-114.md): superseded by CAP-313
 - [CAP-296: simplification over literals, variables and parameters](../docs/capabilities/README.md#CAP-296): met
 - [CAP-298: simplification over type parameters](../docs/capabilities/README.md#CAP-298): met
-- [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md): superseded by CAP-338, CAP-339 and CAP-340
-- [CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-338.md): not met
-- [CAP-339: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](../docs/capabilities/CAP-339.md): not met
-- [CAP-340: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-340.md): not met
+- [CAP-163: parameters assigned, bound, applied and generated beyond mbse-schemas](../docs/capabilities/CAP-163.md): superseded by CAP-343, CAP-344 and CAP-345
+- [CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-343.md): not met
+- [CAP-344: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](../docs/capabilities/CAP-344.md): not met
+- [CAP-345: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-345.md): not met
 
 ## INI-011 : build-out object + relation + pattern framework
 
@@ -313,9 +313,9 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-334: a frame's journal built only when it is read](../docs/capabilities/README.md#CAP-334)
 - [CAP-335: a sub-context that keeps only named entries](../docs/capabilities/README.md#CAP-335)
 - [CAP-142: expressions evaluated in queries](../docs/capabilities/CAP-142.md)
-- [CAP-338: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-338.md)
-- [CAP-339: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](../docs/capabilities/CAP-339.md)
-- [CAP-340: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-340.md)
+- [CAP-343: an expression's terms assign values to parameters, bind them to objects and apply definitions](../docs/capabilities/CAP-343.md)
+- [CAP-344: a program's statements and definitions assign values to parameters, bind them to objects and refer to them](../docs/capabilities/CAP-344.md)
+- [CAP-345: a code generator writes each parameter as the target language's own construct](../docs/capabilities/CAP-345.md)
 - [CAP-256: a value object builder's schema relied on by type checkers](../docs/capabilities/CAP-256.md) and
   [CAP-257: Python type checkers see an object's members as its schema types them](../docs/capabilities/CAP-257.md)
 
