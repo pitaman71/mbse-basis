@@ -173,6 +173,16 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
   data of any schema without knowing it, through the visitor protocol
   ([PRI-004: visitor protocols are the preferred way to access schema-governed data](PRINCIPLES.md#PRI-004)), as serialization, comparison and validation do. Code is
   written schema-opaque by default ([PRI-047: code is written at a schema-opaque level unless that exacts an unresolvable cost](PRINCIPLES.md#PRI-047)).
+- <a id="VOC-043"></a>**VOC-043: coupled code** · adopted · **Coupled code**: code that runs inside a store's mutation
+  expressions, on the frames that a transaction streams, as `store.transduce` runs it. As the user defined it:
+  "Coupled code "Transducers" - occurs inside of mutation expressions and can be re-executed whenever frame changes
+  arrive." *Relates to* [VOC-044: decoupled code](#VOC-044).
+- <a id="VOC-044"></a>**VOC-044: decoupled code** · adopted · **Decoupled code**: code that runs outside a store's
+  mutation expressions, on the frames that a transaction gave back. As the user defined it: "Decoupled code - occurs
+  outside of mutation expressions using data provided by a store in a frame that survives beyond the transaction,
+  with no particular guarantee about the "freshness" of that data." [CAP-318: support for decoupled code](capabilities/CAP-318.md) supports it.
+  *Relates to* [VOC-043: coupled code](#VOC-043).
+
 ## Modeling constructs
 
 Links are relative to a polyrepo checkout, each repository beside mbse-basis, and read its `main` unless marked.
