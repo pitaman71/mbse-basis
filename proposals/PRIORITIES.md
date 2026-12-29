@@ -129,6 +129,23 @@ proper MBSE data structures, contexts the standardized argument of procedures. R
 - [CAP-319: contexts as schema data](../docs/capabilities/README.md#CAP-319): met
 - [CAP-321: changes gathered as schema data](../docs/capabilities/README.md#CAP-321): met
 
+## INI-015 : static and decoupled client code
+
+**PRIORITY**: not yet set
+
+Client code that declares schemas and builds data with `Create` and `Update`, then works on in-memory copies of data,
+before code that runs inside mutation expressions, as
+[PRI-049: static code works first, then decoupled code](../docs/PRINCIPLES.md#PRI-049) orders them.
+[FEA-060: schemas and singletons declared in code by global constructors](../docs/features/FEA-060.md) and
+[FEA-061: decoupled client code](../docs/features/FEA-061.md), in build order:
+
+- [CAP-348: schemas and other singletons built by fluent callbacks in global constructors](../docs/capabilities/CAP-348.md)
+- [CAP-349: a schema or another singleton named on the wire by its creator](../docs/capabilities/CAP-349.md), which depends on
+  [CAP-346: a visitor skips an access that its mode does not permit](../docs/capabilities/README.md#CAP-346)
+- [CAP-350: singletons looked up through a Directory](../docs/capabilities/CAP-350.md)
+- [CAP-351: schemas and singletons serialized and deserialized by reference](../docs/capabilities/CAP-351.md)
+- [CAP-352: new data built by fluent callbacks, in a transaction or not](../docs/capabilities/CAP-352.md)
+
 ## INI-020 : build-out code mutation framework
 
 **PRIORITY**: 3
