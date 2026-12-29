@@ -326,7 +326,8 @@ Makes mbse-schemas and mbse-expressions stable enough for sessions to build
 - [CAP-331: a pattern's spec held as schema data](../docs/capabilities/README.md#CAP-331)
 - [CAP-326: ownership checked in upsert clauses](../docs/capabilities/README.md#CAP-326)
 - [CAP-327: mutation expressions read with no bespoke schema-aware code](../docs/capabilities/README.md#CAP-327)
-- [CAP-329: mbse-expressions reads within a transaction or through a follow](../docs/capabilities/README.md#CAP-329)
+- [CAP-353: every operation on expressions reads state through symbols and a context](../docs/capabilities/README.md#CAP-353), which supersedes
+  [CAP-329: mbse-expressions reads within a transaction or through a follow](../docs/capabilities/README.md#CAP-329)
 - [CAP-330: mbse-programs' corpora in the one written form for references](../docs/capabilities/README.md#CAP-330)
 - [CAP-332: a list given to a value of any schema is kept](../docs/capabilities/README.md#CAP-332)
 - [CAP-333: any value built-in serialization writes, it reads](../docs/capabilities/README.md#CAP-333)

@@ -410,6 +410,16 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   finds the calling dialect's singleton rather than Patterns' by a fixed object reference. *Implements* [FEA-024: expressions as data](../features/FEA-024.md). *Relates to* [CAP-098: dialects over one framework](CAP-098.md).
   - **Current**: not met; tech debt (checked in mbse-expressions' main at 3711f8a).
 
+- <a id="CAP-353"></a>**CAP-353: every operation on expressions reads state through symbols and a context** · proposed ·
+  Each fundamental operation on expressions (validation, simplification, partial and full evaluation among its cases,
+  comparison, printing and parsing) reads the state it needs through the expression's symbols and the context it is
+  given ([CAP-319: contexts as schema data](#CAP-319)), and through nothing else, so that it runs alike whether that state came from a store's
+  transaction, a follow or in-memory copies. As the user decided, CAP-329's rule for mbse-expressions was "misstated
+  and an unnecessary special case": "Any of these operations reads state through symbols and context."
+  *Implements* [FEA-024: expressions as data](../features/FEA-024.md). *Replaces* [CAP-329: mbse-expressions reads within a transaction or through a follow](#CAP-329). *Relates to*
+  [CAP-313: parameter references valid where their parameters are assigned or bound](CAP-313.md), [PRI-046: simplification, not evaluation](../PRINCIPLES.md#PRI-046), [PRI-049: static code works first, then decoupled code](../PRINCIPLES.md#PRI-049).
+  - **Current**: to assess in mbse-expressions.
+
 ### Serialization behavior conventions in schema
 
 - <a id="CAP-107"></a>**[CAP-107: one visitor protocol reads and writes data](CAP-107.md)** · adopted · Code reads and
@@ -770,7 +780,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     coverage): a visitor is refused after its transaction, and a frame holds references and assignments. The
     repositories that depend on it are not yet migrated: mbse-journals, mbse-rest, mbse-dynamodb, mbse-diagrams,
     mbse-expressions and mbse-demo-apps.
-- <a id="CAP-329"></a>**CAP-329: mbse-expressions reads within a transaction or through a follow** · proposed ·
+- <a id="CAP-329"></a>**CAP-329: mbse-expressions reads within a transaction or through a follow** · superseded by [CAP-353: every operation on expressions reads state through symbols and a context](#CAP-353) ·
   mbse-expressions reads a store's data only within a transaction or through a follow, as
   [CAP-315: every read within a transaction or through a follow](CAP-315.md) has every reader do, so that it runs on mbse-schemas' current release, in Python and TypeScript.
   *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md).
