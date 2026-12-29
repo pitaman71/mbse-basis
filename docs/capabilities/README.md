@@ -1043,8 +1043,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 ### Schemas and singletons declared in code by global constructors
 
 - <a id="CAP-348"></a>**[CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md)** · proposed · A module
-  declares each schema, and each other singleton, as a global whose value a fluent builder callback gives when the
-  module is first loaded, with no store and no transaction open. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  declares each schema, and each other singleton, as a global that `Create` gives when the module is first loaded,
+  with no store and no transaction open, and the fluent builder callbacks that define it run on first use. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
   - **Current**: not met.
 - <a id="CAP-349"></a>**[CAP-349: a schema or another singleton named on the wire by its creator](CAP-349.md)** · proposed · The wire
   names a schema, or another singleton, by the string its creator gives it where it is declared, and a declaration that
