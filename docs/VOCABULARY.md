@@ -176,12 +176,19 @@ constructs of mbse-schemas' data model and store, from reference objects to tran
 - <a id="VOC-043"></a>**VOC-043: coupled code** · adopted · **Coupled code**: code that runs inside a store's mutation
   expressions, on the frames that a transaction streams, as `store.transduce` runs it. As the user defined it:
   "Coupled code "Transducers" - occurs inside of mutation expressions and can be re-executed whenever frame changes
-  arrive." *Relates to* [VOC-044: decoupled code](#VOC-044).
+  arrive." *Relates to* [VOC-044: decoupled code](#VOC-044), [VOC-045: static code](#VOC-045).
 - <a id="VOC-044"></a>**VOC-044: decoupled code** · adopted · **Decoupled code**: code that runs outside a store's
-  mutation expressions, on the frames that a transaction gave back. As the user defined it: "Decoupled code - occurs
-  outside of mutation expressions using data provided by a store in a frame that survives beyond the transaction,
-  with no particular guarantee about the "freshness" of that data." [CAP-318: support for decoupled code](capabilities/CAP-318.md) supports it.
-  *Relates to* [VOC-043: coupled code](#VOC-043).
+  mutation expressions, on in-memory copies of data that a store gave back, which it may keep between calls to the
+  store. As the user defined it: "Decoupled code - occurs outside of mutation expressions using data provided by a
+  store in a frame that survives beyond the transaction, with no particular guarantee about the "freshness" of that
+  data." [FEA-061: decoupled client code](features/FEA-061.md) and [CAP-318: support for decoupled code](capabilities/CAP-318.md) support it.
+  *Relates to* [VOC-043: coupled code](#VOC-043), [VOC-045: static code](#VOC-045).
+- <a id="VOC-045"></a>**VOC-045: static code** · adopted · **Static code**: client code that invokes `Create` and
+  `Update`, of a schema or another singleton (`S.OfObject.Create`) or of a schema's instances (`Person.Create`). As
+  the user defined it: "static code is client code that invokes Create and Update". Building instances so is more
+  idiomatic for tests and such than for production code. [FEA-060: schemas and singletons declared in code by global constructors](features/FEA-060.md) and
+  [CAP-352: new data built by fluent callbacks, in a transaction or not](capabilities/CAP-352.md) support it. *Relates to* [VOC-043: coupled code](#VOC-043),
+  [VOC-044: decoupled code](#VOC-044).
 
 ## Modeling constructs
 
@@ -265,7 +272,7 @@ that define it.
   is what its singletons reach, and every schema object is reached from the root module, the singleton `"."`.
   [FEA-026: deterministic object identity](features/FEA-026.md);
   [CAP-118: singletons, owned and counted objects](capabilities/CAP-118.md),
-  [CAP-161: isolated stores, with no global registry](capabilities/CAP-161.md).
+  [CAP-161: isolated stores, their data reached only through them](capabilities/CAP-161.md).
 - Owned object: a reference object identified by its owner's reference and its key in its owning relation. It lives as
   long as its owning entry, and removing that entry deletes it and, in cascade, everything that it owns.
   [FEA-026: deterministic object identity](features/FEA-026.md);
@@ -306,7 +313,7 @@ that define it.
   [CAP-116: framework schemas extended, checked](capabilities/CAP-116.md#decided)). There is one store type,
   `Builders.Store`, which registers a named schema by building it; `Stores.Combined` is deprecated (since 0.16.0).
   [FEA-028: one Store interface, lazy by default](features/FEA-028.md);
-  [CAP-161: isolated stores, with no global registry](capabilities/CAP-161.md),
+  [CAP-161: isolated stores, their data reached only through them](capabilities/CAP-161.md),
   [CAP-283: a store given a store below](capabilities/README.md#CAP-283),
   [CAP-308: stacking by mutation transactions, in one round trip](capabilities/README.md#CAP-308).
 - Transaction (`Mutations.OfTransaction`; its imperative scope, `with store.transaction()`): a unit of work on a store,

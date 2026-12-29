@@ -410,6 +410,16 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   finds the calling dialect's singleton rather than Patterns' by a fixed object reference. *Implements* [FEA-024: expressions as data](../features/FEA-024.md). *Relates to* [CAP-098: dialects over one framework](CAP-098.md).
   - **Current**: not met; tech debt (checked in mbse-expressions' main at 3711f8a).
 
+- <a id="CAP-353"></a>**CAP-353: every operation on expressions reads state through symbols and a context** · proposed ·
+  Each fundamental operation on expressions (validation, simplification, partial and full evaluation among its cases,
+  comparison, printing and parsing) reads the state it needs through the expression's symbols and the context it is
+  given ([CAP-319: contexts as schema data](#CAP-319)), and through nothing else, so that it runs alike whether that state came from a store's
+  transaction, a follow or in-memory copies. As the user decided, CAP-329's rule for mbse-expressions was "misstated
+  and an unnecessary special case": "Any of these operations reads state through symbols and context."
+  *Implements* [FEA-024: expressions as data](../features/FEA-024.md). *Replaces* [CAP-329: mbse-expressions reads within a transaction or through a follow](#CAP-329). *Relates to*
+  [CAP-313: parameter references valid where their parameters are assigned or bound](CAP-313.md), [PRI-046: simplification, not evaluation](../PRINCIPLES.md#PRI-046), [PRI-049: static code works first, then decoupled code](../PRINCIPLES.md#PRI-049).
+  - **Current**: to assess in mbse-expressions.
+
 ### Serialization behavior conventions in schema
 
 - <a id="CAP-107"></a>**[CAP-107: one visitor protocol reads and writes data](CAP-107.md)** · adopted · Code reads and
@@ -530,11 +540,11 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   - **Current**: met in mbse-schemas 0.24.0.
 ### Schema loading and wire alignment
 
-- <a id="CAP-115"></a>**[CAP-115: schemas defined by idempotent installs](CAP-115.md)** · proposed · Every schema is
+- <a id="CAP-115"></a>**[CAP-115: schemas defined by idempotent installs](CAP-115.md)** · superseded by [CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md) · Every schema is
   defined in a module-scope `install(txn)`, a transaction that upserts it, so that installing again writes nothing, and
   the framework defines its own schemas the same way. *Implements* [FEA-032: schema loading and wire alignment](../features/FEA-032.md).
   - **Current**: met in mbse-schemas 0.23.0.
-- <a id="CAP-254"></a>**[CAP-254: an install's uid changed with its content](CAP-254.md)** · adopted · When an install's
+- <a id="CAP-254"></a>**[CAP-254: an install's uid changed with its content](CAP-254.md)** · superseded by [CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md) · When an install's
   content changes, what identifies it changes too, so that a store holding an earlier install is brought to the new
   one, or refused, never silently left behind. *Implements* [FEA-032: schema loading and wire alignment](../features/FEA-032.md).
   - **Current**: not met; tech debt, not yet in priority scope.
@@ -770,7 +780,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
     coverage): a visitor is refused after its transaction, and a frame holds references and assignments. The
     repositories that depend on it are not yet migrated: mbse-journals, mbse-rest, mbse-dynamodb, mbse-diagrams,
     mbse-expressions and mbse-demo-apps.
-- <a id="CAP-329"></a>**CAP-329: mbse-expressions reads within a transaction or through a follow** · proposed ·
+- <a id="CAP-329"></a>**CAP-329: mbse-expressions reads within a transaction or through a follow** · superseded by [CAP-353: every operation on expressions reads state through symbols and a context](#CAP-353) ·
   mbse-expressions reads a store's data only within a transaction or through a follow, as
   [CAP-315: every read within a transaction or through a follow](CAP-315.md) has every reader do, so that it runs on mbse-schemas' current release, in Python and TypeScript.
   *Implements* [FEA-030: clean mutation-based transactional API](../features/FEA-030.md).
@@ -1024,7 +1034,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   which a transaction's `Proposals` implements. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met in mbse-schemas 0.22.0.
 
-- <a id="CAP-161"></a>**[CAP-161: isolated stores, with no global registry](CAP-161.md)** · proposed · Code reaches schemas, builders and objects only through a store; stores are isolated, and a store's data is what its singletons reach. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
+- <a id="CAP-161"></a>**[CAP-161: isolated stores, their data reached only through them](CAP-161.md)** · proposed · Code reaches a store's objects only through the store; stores are isolated, and a store's data is what its singletons reach. Code finds schemas, which no store holds, through a Directory ([CAP-350: singletons looked up through a Directory](CAP-350.md)). *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met in mbse-schemas 0.26.4 (checked in the code at 0.26.4: "the object belongs to another store").
 ### Excluding imperative visitor expressions
 
@@ -1038,6 +1048,33 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
 - <a id="CAP-143"></a>**[CAP-143: specs declarative, no read-modify-write](CAP-143.md)** · proposed · A spec cannot read
   in order to write: a builder in a spec context is a writer, so that a spec is declarative. *Implements*
   [FEA-029: excluding imperative visitor expressions](../features/FEA-029.md).
+  - **Current**: not met.
+
+### Schemas and singletons declared in code by global constructors
+
+- <a id="CAP-348"></a>**[CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md)** · proposed · A module
+  declares each schema, and each other singleton, as a global that `Create` gives when the module is first loaded,
+  with no store and no transaction open, and the fluent builder callbacks that define it run on first use. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+- <a id="CAP-349"></a>**[CAP-349: a schema or another singleton named on the wire by its creator](CAP-349.md)** · proposed · The wire
+  names a schema, or another singleton, by the string its creator gives it where it is declared, and a declaration that
+  names an existing singleton reuses it. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+- <a id="CAP-350"></a>**[CAP-350: singletons looked up through a Directory](CAP-350.md)** · proposed · Client code
+  looks a singleton up by its name through `interface Directory`, which gives a read-only builder of it, and
+  `interface Store` no longer looks singletons up. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+- <a id="CAP-351"></a>**[CAP-351: schemas and singletons serialized and deserialized by reference](CAP-351.md)** · proposed · A
+  serializer writes every schema and singleton by its name, and a deserializer, given a Directory, reads the name back
+  as the singleton the Directory holds, or as missing, the object then read as unformatted plain data. *Implements*
+  [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+
+### Decoupled client code
+
+- <a id="CAP-352"></a>**[CAP-352: new data built by fluent callbacks, in a transaction or not](CAP-352.md)** · proposed · Client
+  code builds new data with the same fluent callbacks whether or not a transaction is open, and does not need to know
+  which. *Implements* [FEA-061: decoupled client code](../features/FEA-061.md).
   - **Current**: not met.
 
 ### The framework built on its own protocols

@@ -59,13 +59,21 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005). *Relates to* [PRI-004: visitor protocols are the preferred way to access schema-governed data](#PRI-004),
   [PRI-018: no model needs code to read or write](#PRI-018).
 
-### Preference for coupled over decoupled code
+### Classes of client code
 
-- <a id="PRI-048"></a>**PRI-048: coupled code is preferred over decoupled code** · proposed · Coupled code
+- <a id="PRI-049"></a>**PRI-049: static code works first, then decoupled code** · proposed · Static code
+  ([VOC-045: static code](VOCABULARY.md#VOC-045)), decoupled code ([VOC-044: decoupled code](VOCABULARY.md#VOC-044)) and
+  coupled code ([VOC-043: coupled code](VOCABULARY.md#VOC-043)) are peer classes of client code, and none is preferred
+  over another. As the user decided: "static code must work first then decoupled code". Generated classes and proxies
+  are not a class of code: each class of code may invoke them. *Governs* the work. *Serves*
+  [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005). *Replaces* [PRI-048: coupled code is preferred over decoupled code](#PRI-048). *Relates to*
+  [FEA-060: schemas and singletons declared in code by global constructors](features/FEA-060.md), [FEA-061: decoupled client code](features/FEA-061.md).
+- <a id="PRI-048"></a>**PRI-048: coupled code is preferred over decoupled code** · superseded by [PRI-049: static code works first, then decoupled code](#PRI-049) · Coupled code
   ([VOC-043: coupled code](VOCABULARY.md#VOC-043)), which runs inside a store's mutation expressions and runs again
   as frames change, is preferred over decoupled code ([VOC-044: decoupled code](VOCABULARY.md#VOC-044)), which works on
   frames that may be stale. As the user put it: "Preference for Coupled > Decoupled code", the idioms of decoupled
-  code being "outmoded idioms from ORMs". *Governs* the work. *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
+  code being "outmoded idioms from ORMs". Superseded, as the user decided: "Decoupled code must work first", and
+  static code before it. *Governed* the work. *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
   *Relates to* [CAP-318: support for decoupled code](capabilities/CAP-318.md).
 
 ### Notational conventions in docs, skills and examples
@@ -229,7 +237,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
 
 ### Adaptable algorithms over schema-governed data
 
-- <a id="PRI-003"></a>**PRI-003: everything is schema data** · proposed · Each kind of schema is a plain schema of schemas held by the store
+- <a id="PRI-003"></a>**PRI-003: everything is schema data** · proposed · Each kind of schema is a plain schema of schemas, declared in code and found through a Directory
   (`Schemas.OfObject`; mbse-schemas' store overhaul, Levels), and expressions, predicates, syntax trees, modules and
   traces serialize, reflect and compare like any other data. *Serves* [QUA-001: AI and humans in the loop](QUALITIES.md#QUA-001), [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
   *Applied in*: the plain schemas of schemas (mbse-schemas); kinds (mbse-programs); traces (mbse-patterns 0.9.1).
