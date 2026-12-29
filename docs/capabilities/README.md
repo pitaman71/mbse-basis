@@ -1040,6 +1040,33 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   [FEA-029: excluding imperative visitor expressions](../features/FEA-029.md).
   - **Current**: not met.
 
+### Schemas and singletons declared in code by global constructors
+
+- <a id="CAP-348"></a>**[CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md)** · proposed · A module
+  declares each schema, and each other singleton, as a global whose value a fluent builder callback gives when the
+  module is first loaded, with no store and no transaction open. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+- <a id="CAP-349"></a>**[CAP-349: a schema or another singleton named on the wire by its creator](CAP-349.md)** · proposed · The wire
+  names a schema, or another singleton, by the string its creator gives it where it is declared, and a declaration that
+  names an existing singleton reuses it. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+- <a id="CAP-350"></a>**[CAP-350: singletons looked up through a Directory](CAP-350.md)** · proposed · Client code
+  looks a singleton up by its name through `interface Directory`, which gives a read-only builder of it, and
+  `interface Store` no longer looks singletons up. *Implements* [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+- <a id="CAP-351"></a>**[CAP-351: schemas and singletons serialized and deserialized by reference](CAP-351.md)** · proposed · A
+  serializer writes every schema and singleton by its name, and a deserializer, given a Directory, reads the name back
+  as the singleton the Directory holds, or as missing, the object then read as unformatted plain data. *Implements*
+  [FEA-060: schemas and singletons declared in code by global constructors](../features/FEA-060.md).
+  - **Current**: not met.
+
+### Decoupled client code
+
+- <a id="CAP-352"></a>**[CAP-352: new data built by fluent callbacks, in a transaction or not](CAP-352.md)** · proposed · Client
+  code builds new data with the same fluent callbacks whether or not a transaction is open, and does not need to know
+  which. *Implements* [FEA-061: decoupled client code](../features/FEA-061.md).
+  - **Current**: not met.
+
 ### The framework built on its own protocols
 
 - <a id="CAP-126"></a>**[CAP-126: schema objects read through the store protocol](CAP-126.md)** · adopted · Schema

@@ -174,6 +174,14 @@ mbse-schemas' generic machinery: data of any schema, its identity, its transacti
 - <a id="FEA-029"></a>**[FEA-029: excluding imperative visitor expressions](FEA-029.md)** · proposed · external · A
   build is declared, not sequenced: whether it creates, updates or clones, and what it builds is identified by, follow
   from its schema, and a spec cannot read in order to write. *Confers* [QUA-008: usable without code](../QUALITIES.md#QUA-008).
+- <a id="FEA-060"></a>**[FEA-060: schemas and singletons declared in code by global constructors](FEA-060.md)** · proposed · external · Every
+  schema and every other singleton is declared in code, as a global that its module builds when first loaded,
+  with no store and no transaction, and the wire names it by the string its creator gives it. *Confers*
+  [QUA-006: the same in every language](../QUALITIES.md#QUA-006), [QUA-014: precise typing for bespoke and generated source code](../QUALITIES.md#QUA-014).
+- <a id="FEA-061"></a>**[FEA-061: decoupled client code](FEA-061.md)** · proposed · external · Client code runs on
+  in-memory copies of data that it may keep between calls to a store, read and written through proxies or generated
+  data structures as if written by hand, while every read and write of the store goes through `Store.transaction`.
+  *Confers* [QUA-014: precise typing for bespoke and generated source code](../QUALITIES.md#QUA-014), [QUA-017: distributed or local, decided at runtime](../QUALITIES.md#QUA-017).
 
 - <a id="FEA-043"></a>**[FEA-043: interoperation with imported datatypes](FEA-043.md)** · proposed · external · Models interoperate, efficiently and incrementally, with datatypes imported from cross-language frameworks. *Confers* [QUA-003: no second-order inventions](../QUALITIES.md#QUA-003).
 

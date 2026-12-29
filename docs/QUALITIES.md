@@ -22,7 +22,7 @@ principles serve them.
 - <a id="QUA-005"></a>**QUA-005: an opinionated paradigm** · adopted · The project invents a modeling paradigm, constructs and a framework, and
   does so in an opinionated manner.
 - <a id="QUA-006"></a>**QUA-006: the same in every language** · proposed · A model means the same, and every operation on it gives the same result,
-  in every implementation language. *Conferred by* [FEA-019: equivalent implementations](features/README.md#FEA-019), [FEA-032: schema loading and wire alignment](features/FEA-032.md), [FEA-036: serialization behavior is consistent across bindings and generated source code](features/FEA-036.md).
+  in every implementation language. *Conferred by* [FEA-019: equivalent implementations](features/README.md#FEA-019), [FEA-032: schema loading and wire alignment](features/FEA-032.md), [FEA-036: serialization behavior is consistent across bindings and generated source code](features/FEA-036.md), [FEA-060: schemas and singletons declared in code by global constructors](features/FEA-060.md).
 - <a id="QUA-007"></a>**QUA-007: one paradigm at every level of a system** · proposed · One modeling paradigm represents a system at every level, from hardware
   to community, and the interfaces between levels. *Conferred by* [FEA-010: system behavior](features/README.md#FEA-010) to [FEA-016: community behavior](features/README.md#FEA-016), and [FEA-037: the framework built on its own protocols](features/FEA-037.md).
 - <a id="QUA-008"></a>**QUA-008: usable without code** · proposed · Any model is usable without code written for it: browsed, inspected,
@@ -45,7 +45,7 @@ principles serve them.
 - <a id="QUA-014"></a>**QUA-014: precise typing for bespoke and generated source code** · proposed · Bespoke and
   generated code make maximal effective use of types in statically and dynamically typed languages. Type hints in
   generated code can be selectively enabled/disabled to the degree the language efficiently supports such controls.
-  *Conferred by* no feature yet; *served by* [PRI-015: concrete references are programmatic](PRINCIPLES.md#PRI-015) and [PRI-010: proxies and generated code read alike](PRINCIPLES.md#PRI-010).
+  *Conferred by* [FEA-060: schemas and singletons declared in code by global constructors](features/FEA-060.md), [FEA-061: decoupled client code](features/FEA-061.md); *served by* [PRI-015: concrete references are programmatic](PRINCIPLES.md#PRI-015) and [PRI-010: proxies and generated code read alike](PRINCIPLES.md#PRI-010).
 - <a id="QUA-015"></a>**QUA-015: docs organized semantically, without drift** · adopted · "Docs maintain an efficient
   semantic organization and avoid semantic drift", as the user stated it (2026-11-12). *Conferred by*
   [FEA-057: documentation organized by semantic role](features/FEA-057.md); *served by* [PRI-045: docs optimized for efficient representation and selective consumption](PRINCIPLES.md#PRI-045) and [PRI-016: guidance written once](PRINCIPLES.md#PRI-016).
@@ -55,7 +55,7 @@ principles serve them.
   [QUA-005: an opinionated paradigm](#QUA-005). *Conferred by* no feature yet; *served by* [PRI-043: framework interfaces authoritative and versatile](PRINCIPLES.md#PRI-043).
 - <a id="QUA-017"></a>**QUA-017: distributed or local, decided at runtime** · adopted · "Distributed vs. local
   operation is a runtime decision that is mostly opaque to program code", as the user stated it (2026-11-12).
-  *Conferred by* [FEA-028: one Store interface, lazy by default](features/FEA-028.md); *served by* [PRI-043: framework interfaces authoritative and versatile](PRINCIPLES.md#PRI-043).
+  *Conferred by* [FEA-028: one Store interface, lazy by default](features/FEA-028.md), [FEA-061: decoupled client code](features/FEA-061.md); *served by* [PRI-043: framework interfaces authoritative and versatile](PRINCIPLES.md#PRI-043).
 - <a id="QUA-018"></a>**QUA-018: lazy or eager, decided at runtime** · adopted · "Degrees of lazy and eager operation is
   a runtime decision that is mostly opaque to program code", as the user stated it (2026-11-12). *Conferred by*
   [FEA-028: one Store interface, lazy by default](features/FEA-028.md); *served by* [PRI-043: framework interfaces authoritative and versatile](PRINCIPLES.md#PRI-043).
