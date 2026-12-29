@@ -530,11 +530,11 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   - **Current**: met in mbse-schemas 0.24.0.
 ### Schema loading and wire alignment
 
-- <a id="CAP-115"></a>**[CAP-115: schemas defined by idempotent installs](CAP-115.md)** · proposed · Every schema is
+- <a id="CAP-115"></a>**[CAP-115: schemas defined by idempotent installs](CAP-115.md)** · superseded by [CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md) · Every schema is
   defined in a module-scope `install(txn)`, a transaction that upserts it, so that installing again writes nothing, and
   the framework defines its own schemas the same way. *Implements* [FEA-032: schema loading and wire alignment](../features/FEA-032.md).
   - **Current**: met in mbse-schemas 0.23.0.
-- <a id="CAP-254"></a>**[CAP-254: an install's uid changed with its content](CAP-254.md)** · adopted · When an install's
+- <a id="CAP-254"></a>**[CAP-254: an install's uid changed with its content](CAP-254.md)** · superseded by [CAP-348: schemas and other singletons built by fluent callbacks in global constructors](CAP-348.md) · When an install's
   content changes, what identifies it changes too, so that a store holding an earlier install is brought to the new
   one, or refused, never silently left behind. *Implements* [FEA-032: schema loading and wire alignment](../features/FEA-032.md).
   - **Current**: not met; tech debt, not yet in priority scope.
@@ -1024,7 +1024,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   which a transaction's `Proposals` implements. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met in mbse-schemas 0.22.0.
 
-- <a id="CAP-161"></a>**[CAP-161: isolated stores, with no global registry](CAP-161.md)** · proposed · Code reaches schemas, builders and objects only through a store; stores are isolated, and a store's data is what its singletons reach. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
+- <a id="CAP-161"></a>**[CAP-161: isolated stores, with no global registry](CAP-161.md)** · proposed · Code reaches a store's objects only through the store; stores are isolated, and a store's data is what its singletons reach. Code finds schemas, which no store holds, through a Directory ([CAP-350: singletons looked up through a Directory](CAP-350.md)). *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met in mbse-schemas 0.26.4 (checked in the code at 0.26.4: "the object belongs to another store").
 ### Excluding imperative visitor expressions
 
