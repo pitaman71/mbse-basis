@@ -180,7 +180,7 @@ mbse-schemas' generic machinery: data of any schema, its identity, its transacti
   [QUA-006: the same in every language](../QUALITIES.md#QUA-006), [QUA-014: precise typing for bespoke and generated source code](../QUALITIES.md#QUA-014).
 - <a id="FEA-061"></a>**[FEA-061: decoupled client code](FEA-061.md)** · proposed · external · Client code runs on
   in-memory copies of data that it may keep between calls to a store, read and written through proxies or generated
-  data structures as if written by hand, while every read and write of the store goes through `Store.transaction`.
+  data structures as if written by hand.
   *Confers* [QUA-014: precise typing for bespoke and generated source code](../QUALITIES.md#QUA-014), [QUA-017: distributed or local, decided at runtime](../QUALITIES.md#QUA-017).
 
 - <a id="FEA-043"></a>**[FEA-043: interoperation with imported datatypes](FEA-043.md)** · proposed · external · Models interoperate, efficiently and incrementally, with datatypes imported from cross-language frameworks. *Confers* [QUA-003: no second-order inventions](../QUALITIES.md#QUA-003).
