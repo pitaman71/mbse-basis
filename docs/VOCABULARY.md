@@ -272,7 +272,7 @@ that define it.
   is what its singletons reach, and every schema object is reached from the root module, the singleton `"."`.
   [FEA-026: deterministic object identity](features/FEA-026.md);
   [CAP-118: singletons, owned and counted objects](capabilities/CAP-118.md),
-  [CAP-161: isolated stores, with no global registry](capabilities/CAP-161.md).
+  [CAP-161: isolated stores, their data reached only through them](capabilities/CAP-161.md).
 - Owned object: a reference object identified by its owner's reference and its key in its owning relation. It lives as
   long as its owning entry, and removing that entry deletes it and, in cascade, everything that it owns.
   [FEA-026: deterministic object identity](features/FEA-026.md);
@@ -313,7 +313,7 @@ that define it.
   [CAP-116: framework schemas extended, checked](capabilities/CAP-116.md#decided)). There is one store type,
   `Builders.Store`, which registers a named schema by building it; `Stores.Combined` is deprecated (since 0.16.0).
   [FEA-028: one Store interface, lazy by default](features/FEA-028.md);
-  [CAP-161: isolated stores, with no global registry](capabilities/CAP-161.md),
+  [CAP-161: isolated stores, their data reached only through them](capabilities/CAP-161.md),
   [CAP-283: a store given a store below](capabilities/README.md#CAP-283),
   [CAP-308: stacking by mutation transactions, in one round trip](capabilities/README.md#CAP-308).
 - Transaction (`Mutations.OfTransaction`; its imperative scope, `with store.transaction()`): a unit of work on a store,

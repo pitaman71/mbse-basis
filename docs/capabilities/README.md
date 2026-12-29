@@ -1024,7 +1024,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   which a transaction's `Proposals` implements. *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met in mbse-schemas 0.22.0.
 
-- <a id="CAP-161"></a>**[CAP-161: isolated stores, with no global registry](CAP-161.md)** · proposed · Code reaches a store's objects only through the store; stores are isolated, and a store's data is what its singletons reach. Code finds schemas, which no store holds, through a Directory ([CAP-350: singletons looked up through a Directory](CAP-350.md)). *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
+- <a id="CAP-161"></a>**[CAP-161: isolated stores, their data reached only through them](CAP-161.md)** · proposed · Code reaches a store's objects only through the store; stores are isolated, and a store's data is what its singletons reach. Code finds schemas, which no store holds, through a Directory ([CAP-350: singletons looked up through a Directory](CAP-350.md)). *Implements* [FEA-028: one Store interface, lazy by default](../features/FEA-028.md).
   - **Current**: met in mbse-schemas 0.26.4 (checked in the code at 0.26.4: "the object belongs to another store").
 ### Excluding imperative visitor expressions
 

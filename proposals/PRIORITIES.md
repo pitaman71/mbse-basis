@@ -131,7 +131,9 @@ proper MBSE data structures, contexts the standardized argument of procedures. R
 
 ## INI-015 : static and decoupled client code
 
-**PRIORITY**: not yet set
+**PRIORITY**: 1
+
+Pursued next, as the user decided.
 
 Client code that declares schemas and builds data with `Create` and `Update`, then works on in-memory copies of data,
 before code that runs inside mutation expressions, as
