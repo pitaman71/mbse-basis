@@ -143,7 +143,7 @@ before code that runs inside mutation expressions, as
 
 - [CAP-348: schemas and other singletons built by fluent callbacks in global constructors](../docs/capabilities/CAP-348.md)
 - [CAP-349: a schema or another singleton named on the wire by its creator](../docs/capabilities/CAP-349.md), which depends on
-  [CAP-346: a visitor skips an access that its mode does not permit](../docs/capabilities/README.md#CAP-346)
+  [CAP-346: a visitor skips an access that its mode does not permit](../docs/capabilities/CAP-346.md)
 - [CAP-350: singletons looked up through a Directory](../docs/capabilities/CAP-350.md)
 - [CAP-351: schemas and singletons serialized and deserialized by reference](../docs/capabilities/CAP-351.md)
 - [CAP-352: new data built by fluent callbacks, in a transaction or not](../docs/capabilities/CAP-352.md)

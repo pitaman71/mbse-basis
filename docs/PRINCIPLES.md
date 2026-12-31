@@ -40,7 +40,7 @@ promoted from the conventions each repository's `AGENTS.md` copied, and from cap
   each schema builder is a `Visitors.OfObject` over its store's plain schema of schemas (`Schemas.OfX`, since 0.14),
   through which the members that an extending module adds reach it: the same policy one level up.
   *Not yet applied* in mbse-schemas, whose visitors raise on a write in read-only mode rather than skip it
-  ([CAP-346: a visitor skips an access that its mode does not permit](capabilities/README.md#CAP-346)).
+  ([CAP-346: a visitor skips an access that its mode does not permit](capabilities/CAP-346.md)).
 - <a id="PRI-005"></a>**PRI-005: entry point for each schema kind** · proposed · One entry point for each schema kind, named `OfX`: visitors, comparison, evaluation and validation dispatch
   on a value's kind. *Serves* [QUA-005: an opinionated paradigm](QUALITIES.md#QUA-005).
   *Applied in*: `Visitors.OfX`, `Comparison.OfX` (mbse-schemas); `Evaluators.OfAny` (mbse-expressions).

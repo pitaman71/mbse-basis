@@ -427,7 +427,7 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   shorthands, the visitor's mode deciding whether a write takes effect. *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md).
   *Applies* [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
   - **Current**: met in mbse-schemas 0.26.3.
-- <a id="CAP-346"></a>**CAP-346: a visitor skips an access that its mode does not permit** · proposed · A visitor of
+- <a id="CAP-346"></a>**[CAP-346: a visitor skips an access that its mode does not permit](CAP-346.md)** · proposed · A visitor of
   mbse-schemas silently skips a read or a write that its mode does not permit, a write in read-only mode among them,
   in place of raising, as [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004) has it, in Python and TypeScript.
   *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
