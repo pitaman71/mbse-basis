@@ -48,7 +48,8 @@ by side, or below it: its own `AGENTS.md` imports this file.
   `AGENTS.md` or `CLAUDE.md`) needs no capability.
 - The session's title shows its capability's ID. An agent cannot set the title: when it does not, ask the user to
   rename the session (`/rename CAP-123 ...`).
-- All work is done on a branch. A branch's name starts with its capability's ID, with a suffix where the capability has
+- All work is done toward the session's current objective, on a branch named after that objective, and a branch holds
+  only changes for its objective. A branch's name starts with its capability's ID, with a suffix where the capability has
   several branches (`CAP-123`, `CAP-123-ts5`). Work on one capability in several repositories uses the same branch name
   in each.
 - A branch is changed by one session. Sessions working on the same capability in parallel work on different
