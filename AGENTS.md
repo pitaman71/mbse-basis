@@ -79,7 +79,8 @@ workspaces sessions work in (`worktrees/`) and the plans of the capabilities bei
 
 ### Merging
 
-- Work merges through pull requests, never by `polyrepo.py land`.
+- Work merges through pull requests, never by `polyrepo.py land`. A session commits on its branch and opens its pull
+  requests without asking the user's permission.
 - A phase is a set of pull requests, across one or more repositories, that must merge together, because a partial merge
   would leave a `main` broken. Phases are optional: a pull request in none merges when ready. A phase's pull requests
   link each other and merge siblings before their dependents; a dependent whose `siblings.json` pins a commit that the
