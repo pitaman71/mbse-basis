@@ -9,13 +9,12 @@ and cite its items by ID.
 
 ## Start here
 
-These are imported, so an agent starts with them in context:
+Agents must read these documents before doing any work:
 
-@docs/README.md
-@docs/PRINCIPLES.md
-@docs/features/README.md
-
-Agents must also read [Capabilities](docs/capabilities/README.md) before doing any work.
+- [The mbse basis](docs/README.md)
+- [Principles](docs/PRINCIPLES.md)
+- [Features](docs/features/README.md)
+- [Capabilities](docs/capabilities/README.md)
 
 These may be read selectively, on demand: [Vocabulary](docs/VOCABULARY.md) and [Qualities](docs/QUALITIES.md).
 
