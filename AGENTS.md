@@ -42,7 +42,10 @@ These may be read selectively, on demand: [Vocabulary](docs/VOCABULARY.md) and [
 - Each session, and each agent of a session that writes files, works in a workspace of its own: a directory holding a
   worktree of each repository it needs, its siblings included, each at the commit it needs. Never a symlink between
   worktrees, and never another session's or agent's checkout: a build, an install or a test writes into a sibling too.
-  Agents that only read may share their session's workspace.
+  Agents that only read may share their session's workspace. A workspace is made with `--edit` for every sibling it
+  holds (`polyrepo.py workspace <dir> --branch <name> --edit <sibling> ...`), so that each of its checkouts is on a
+  branch: `polyrepo.py push` refuses, before pushing anything, a checkout that is not on a branch, and an agent that
+  cannot push from its workspace must not push with `git push` instead.
 
 ## Sessions
 
