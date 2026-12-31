@@ -432,7 +432,8 @@ mbse-transforms' too, as the user agreed ("placements - agreed").
   in place of raising, as [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004) has it, in Python and TypeScript.
   *Implements* [FEA-025: serialization behavior conventions in schema](../features/FEA-025.md) and [PRI-004: visitor protocols are the preferred way to access schema-governed data](../PRINCIPLES.md#PRI-004).
   *Relates to* [CAP-107: one visitor protocol reads and writes data](CAP-107.md).
-  - **Current**: not met. mbse-schemas' visitors raise on a write in read-only mode.
+  - **Current**: met in mbse-schemas 0.50.0 (checked on its branch `CAP-346` at 6b54e48: both suites pass at 100%
+    coverage, and the conformance corpora are unchanged).
 - <a id="CAP-332"></a>**CAP-332: a list given to a value of any schema is kept** · proposed · A value whose schema is any
   schema, given a host list through its builder, holds that list as a container, or is refused by name, and never holds
   nothing in its place, in mbse-schemas, in Python and TypeScript. It fixes what [CAP-107: one visitor protocol reads and writes data](CAP-107.md) and
