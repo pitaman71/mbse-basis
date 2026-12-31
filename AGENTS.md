@@ -16,6 +16,12 @@ Agents must read these documents before doing any work:
 - [Features](docs/features/README.md)
 - [Capabilities](docs/capabilities/README.md)
 
+The first three are imported, so an agent starts with them in context:
+
+@docs/README.md
+@docs/PRINCIPLES.md
+@docs/features/README.md
+
 These may be read selectively, on demand: [Vocabulary](docs/VOCABULARY.md) and [Qualities](docs/QUALITIES.md).
 
 ## Invariants
